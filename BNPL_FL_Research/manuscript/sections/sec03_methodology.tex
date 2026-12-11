@@ -1,0 +1,58 @@
+\section{Proposed Methodology}
+To evaluate centralized versus federated default prediction without data leakage or optimization confounding, we establish a pre-registered, seed-paired experimental protocol shared across both datasets. Every run within a given $(\text{dataset}, \text{seed})$ tuple operates on the exact same stratified $70\%$ training, $15\%$ validation, and $15\%$ held-out test indices.
+
+\subsection{Train-Only Preprocessing and Resampling Policy}
+All numeric features are standardized to zero mean and unit variance using \texttt{StandardScaler}, and all categorical features are transformed via full-rank \texttt{OneHotEncoder(handle\_unknown='ignore')}, fitted \textbf{strictly on the $70\%$ training split} of each seed. In horizontal FL, sharing training feature means, variances, and categorical vocabularies is mathematically equivalent to one-shot federated sufficient-statistic aggregation ($\sum x_i, \sum x_i^2, n_k$) without raw record exchange. Note that full-rank one-hot encoding alongside model intercepts and the collinear \texttt{debt\_to\_income\_ratio} feature is regularized cleanly via $L_2$ penalties across all linear and neural models. We apply unweighted binary cross-entropy (\texttt{BCEWithLogitsLoss}) and intentionally omit SMOTE or synthetic oversampling so that predicted probabilities remain calibrated for Brier score \citep{brier1950} and threshold comparisons.
+
+\subsection{Federated Client Partitioning}
+The $70\%$ training split ($7,241$ BNPL records; $21,000$ UCI records) is partitioned among $K$ simulated clients under three regimes (Table~\ref{tab:client_heterogeneity}):
+\begin{itemize}
+    \item \textbf{IID ($K \in \{3, 5, 10\}$):} Stratified $K$-fold allocation preserving balanced sample counts and class proportions across clients.
+    \item \textbf{Non-IID Dirichlet ($\alpha = 0.3$, $K \in \{3, 5, 10\}$):} Independent class-wise Dirichlet label-skew allocation \citep{hsu2019dirichlet} with deterministic seeded guardrails ensuring at least $50$ total samples and both classes present per client. As shown in Table~\ref{tab:client_heterogeneity}, drawing separate class proportions induces combined \textbf{label skew and sample-quantity skew} (e.g., client sizes span $91$ to $20,684$ on UCI $K=3$), meaning fixed $E=2, B=64$ produces unequal numbers of local mini-batch updates per round across clients.
+    \item \textbf{BNPL Geographic ($K = 6$):} Natural partitioning by the \texttt{location} attribute across Australia, Canada, Germany, India, UK, and USA. All BNPL runs retain the identical $22$-dimensional feature schema for architectural and payload parity, noting that within a single country silo the local country one-hot indicator is constant.
+\end{itemize}
+We quantify label-distribution heterogeneity via base-2 Jensen--Shannon divergence (JSD) and Total Variation (TV) distance between each client's default prevalence and the global training prior.
+
+\input{../tables/tab03_client_partition_heterogeneity}
+
+\section{Centralized Learning Architecture}
+We benchmark five centralized classifiers on each dataset and seed:
+\begin{enumerate}
+    \item \textbf{Logistic Regression (\texttt{scikit-learn}):} $L_2$-regularized \texttt{lbfgs} solver with $C \in \{0.01, 0.1, 1.0, 10.0\}$ tuned strictly on validation ROC-AUC.
+    \item \textbf{Logistic Regression (PyTorch):} Single linear layer $\mathbb{R}^d \to \mathbb{R}$ trained via mini-batch SGD ($\eta = 0.05$, weight decay $10^{-4}$, batch size $64$, max $100$ epochs, patience $15$, min $20$ epochs) to isolate federated aggregation effects from solver differences.
+    \item \textbf{Random Forest (\texttt{scikit-learn}) \citep{breiman2001rf}:} Tuned on validation ROC-AUC over $n_{\text{trees}} \in \{200, 400\}$, $\text{max\_depth} \in \{6, 10, 16, \text{None}\}$, and $\text{min\_samples\_leaf} \in \{2, 10\}$.
+    \item \textbf{XGBoost \citep{chen2016xgboost}:} Histogram gradient boosting (\texttt{tree\_method='hist'}, up to $400$ trees, early stopping $25$ rounds on validation log-loss, $\text{subsample}=0.8$, $\text{colsample\_bytree}=0.8$), tuned on validation ROC-AUC over $\text{max\_depth} \in \{3, 5, 7\}$ and $\eta \in \{0.03, 0.10\}$.
+    \item \textbf{Tabular MLP (PyTorch):} Architecture $\text{Linear}(d, 64) \to \text{LayerNorm}(64) \to \text{ReLU} \to \text{Dropout}(0.2) \to \text{Linear}(64, 32) \to \text{LayerNorm}(32) \to \text{ReLU} \to \text{Dropout}(0.2) \to \text{Linear}(32, 1)$, trained via SGD ($\eta = 0.02$, weight decay $10^{-4}$, batch size $64$, max $100$ epochs, patience $15$, min $20$ epochs). We employ \texttt{LayerNorm} rather than \texttt{BatchNorm} to avoid non-trainable batch-statistic drift under federated averaging.
+\end{enumerate}
+
+\section{Federated Learning Architecture}
+We implement FedAvg \citep{mcmahan2017fedavg} in PyTorch for two model families matching the centralized PyTorch architectures: \textbf{FedAvg-LR} ($23$ parameters on BNPL; $34$ on UCI) and \textbf{FedAvg-MLP} ($3,777$ parameters on BNPL; $4,481$ on UCI). All trainable weights and biases—including \texttt{LayerNorm} scale and shift parameters—are aggregated using exact sample-size weighting (Equation~\ref{eq:fedavg}).
+
+At each communication round $r \in \{1, \dots, R\}$ ($R = 50$, full client participation), every client executes $E = 2$ local epochs of stateless SGD (matching the $100$-epoch maximum gradient budget of centralized PyTorch baselines) with identical batch size ($64$), learning rate ($\eta = 0.05$ for LR; $\eta = 0.02$ for MLP), and weight decay ($10^{-4}$). Note that classical centralized baselines (\texttt{scikit-learn} LR, Random Forest, XGBoost) tune hyperparameter grids per seed on the validation split, whereas PyTorch centralized and FedAvg models share fixed pre-registered SGD schedules to preserve exact optimization parity across paradigms. After aggregation, the global model is evaluated on the pooled centralized validation split (a simulation convenience rather than federated client-aggregated validation); training stops early if validation BCE loss does not improve for $10$ consecutive rounds after a minimum of $15$ rounds, and the best-validation checkpoint is restored for held-out test evaluation.
+
+\begin{figure}[H]
+\centering
+\fbox{\begin{minipage}{0.94\textwidth}
+\small
+\textbf{Algorithm 1: FedAvg Training and Validation Checkpointing Protocol}
+\begin{enumerate}
+    \item Server initializes $\theta^{(0)}$ (seed $s$) and broadcasts to all $K$ clients.
+    \item \textbf{For} communication round $r = 1, \dots, 50$:
+    \begin{itemize}
+        \item \textbf{For each} client $k \in \{1, \dots, K\}$ in parallel: set $\theta_k \leftarrow \theta^{(r-1)}$ and run $E=2$ epochs of mini-batch SGD ($B=64$) on $\mathcal{D}_k$ using \texttt{BCEWithLogitsLoss}. Return $\theta_k^{(r)}$ to server.
+        \item Server aggregates $\theta^{(r)} \leftarrow \sum_{k=1}^K \frac{n_k}{N} \theta_k^{(r)}$.
+        \item Server evaluates $\mathcal{L}_{\text{val}}(\theta^{(r)})$ on the pooled validation set; if improved, store $\theta^* \leftarrow \theta^{(r)}$. Stop if patience ($10$ rounds) exhausted after round $15$.
+    \end{itemize}
+    \item Restore $\theta^*$ and evaluate once on untouched $15\%$ held-out test set.
+\end{enumerate}
+\end{minipage}}
+\end{figure}
+
+\subsection{Communication Accounting and Privacy Scope}
+Because experiments execute on a single workstation via simulated clients, communication overhead is computed analytically from exact uncompressed \texttt{float32} payload sizes ($4 \times P$ bytes per parameter tensor per uplink and downlink transmission: $2 \cdot R_{\text{exec}} \cdot K \cdot 4P$ bytes, reported in binary KiB $= 1,024$ bytes and MiB $= 1,024^2$ bytes) rather than measured over physical network sockets. We explicitly note that simulated FedAvg guarantees raw data locality across partitions, not formal differential privacy, secure aggregation, or resistance to gradient-inversion attacks \citep{zhu2019dlg,kairouz2021advances}.
+
+\section{Experimental Setup}
+All experiments are repeated across $n = 10$ independent random seeds ($\{42, 101, 202, 303, 404, 505, 606, 707, 808, 909\}$). Across $5$ centralized models ($\times 2$ datasets), $7$ BNPL federated regimes ($\times 2$ models), and $6$ UCI federated regimes ($\times 2$ models), the pre-registered matrix comprises $360$ complete runs ($100$ centralized, $140$ BNPL federated, $120$ UCI federated). Choosing $n = 10$ paired seeds allows two-sided exact Wilcoxon signed-rank tests \citep{wilcoxon1945} to attain a minimum possible $p$-value of $2 / 2^{10} = 0.00195$, whereas $n = 5$ cannot reach $\alpha = 0.05$ ($p_{\min} = 0.0625$).
+
+\section{Evaluation Metrics}
+Every model is evaluated on the untouched $15\%$ held-out test set across threshold-free discrimination (ROC-AUC, PR-AUC), probabilistic calibration (Brier score \citep{brier1950} and 10-bin Expected Calibration Error, ECE), and confusion-matrix metrics at the standard threshold $t = 0.50$: Accuracy, Default-Class Precision, Default-Class Recall, F1-Score, Balanced Accuracy, Specificity, and raw confusion counts $(\text{TN}, \text{FP}, \text{FN}, \text{TP})$. To inspect threshold sensitivity without test leakage, we additionally report Precision, Recall, F1, and mean selected threshold $t^*$ at a validation-selected F1-optimal threshold searched over $t \in [0.10, 0.90]$ in increments of $0.01$.

@@ -1,0 +1,52 @@
+# Phase 2 Configuration: BNPL Federated vs Centralized Research Pipeline
+experiment:
+  name: "bnpl_centralized_vs_federated"
+  seeds: [42, 101, 2024]
+  device: "cpu"  # CPU guarantees deterministic numerical parity across environments
+
+model:
+  input_dim: 22
+  hidden_dims: [64, 32]
+  dropout: 0.2
+  activation: "relu"
+
+training:
+  batch_size: 64
+  learning_rate: 0.005
+  weight_decay: 0.0001
+  loss_function: "BCEWithLogitsLoss"
+  # Equivalent training computation budget:
+  # FedAvg: 30 rounds * 3 local epochs = 90 effective passes over the data
+  # Centralized: 90 epochs over pooled dataset
+  federated_rounds: 30
+  local_epochs: 3
+  client_fraction: 1.0  # Full client participation per round
+  centralized_epochs: 90
+
+partitioning:
+  num_clients: 6
+  strategies:
+    - "iid"
+    - "non_iid_location"
+    - "non_iid_dirichlet"
+  dirichlet_alpha: 0.5
+
+evaluation:
+  metrics:
+    - "roc_auc"
+    - "pr_auc"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "brier_score"
+    - "ece"
+  calibration_bins: 10
+  decision_threshold: 0.5
+
+paths:
+  phase1_config: "research_pipeline/configs/phase1.yaml"
+  processed_dir: "research_pipeline/data/processed"
+  splits_dir: "research_pipeline/data/splits"
+  reports_dir: "research_pipeline/reports"
+  figures_dir: "research_pipeline/reports/figures"
+  results_dir: "research_pipeline/reports/results"

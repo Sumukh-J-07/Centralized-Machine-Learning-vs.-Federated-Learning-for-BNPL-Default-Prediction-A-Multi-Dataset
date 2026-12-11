@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{Tier 1 factor-isolation partition diagnostics at K = 5 across 10 paired seeds.}
+\label{tab:factor_isolation_partitions}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llrrrrrr}
+\toprule
+Dataset & Condition & Min n\_k & Max n\_k & Mean Gini & Min Rate & Max Rate & Mean JSD \\
+\midrule
+BNPL & IID (Control) & 1448 & 1449 & 0.0001 & 39.02\% & 39.09\% & 0.00000 \\
+BNPL & Quantity-Skew Only & 79 & 4559 & 0.3843 & 38.92\% & 39.29\% & 0.00000 \\
+BNPL & Label-Skew Only & 1448 & 1449 & 0.0001 & 0.35\% & 99.65\% & 0.12024 \\
+BNPL & Joint Non-IID (alpha=0.3) & 79 & 4559 & 0.3843 & 0.67\% & 99.48\% & 0.10224 \\
+UCI & IID (Control) & 4200 & 4200 & 0.0000 & 22.12\% & 22.12\% & 0.00000 \\
+UCI & Quantity-Skew Only & 132 & 15253 & 0.3855 & 21.97\% & 22.14\% & 0.00000 \\
+UCI & Label-Skew Only & 4200 & 4200 & 0.0000 & 0.12\% & 99.88\% & 0.10551 \\
+UCI & Joint Non-IID (alpha=0.3) & 132 & 15253 & 0.3855 & 0.08\% & 95.66\% & 0.09346 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

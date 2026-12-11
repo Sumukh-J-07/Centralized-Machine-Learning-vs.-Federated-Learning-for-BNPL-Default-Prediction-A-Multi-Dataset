@@ -1,0 +1,228 @@
+\documentclass[conference]{IEEEtran}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+
+\usepackage{cite}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Centralized and Federated Learning for BNPL Default Prediction: An Experimental Study of Client Heterogeneity},
+  pdfauthor={},
+  pdfsubject={},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\begin{document}
+
+\title{Centralized and Federated Learning for BNPL Default Prediction: An Experimental Study of Client Heterogeneity}
+
+\author{
+\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{\textit{Double-Blind Review Submission}}
+}
+
+\maketitle
+
+\begin{abstract}
+Buy Now, Pay Later (BNPL) lenders increasingly seek collaborative default-risk models without pooling raw borrower records, yet client heterogeneity complicates federated optimization. This study evaluates centralized machine learning versus Federated Averaging (FedAvg) across a synthetic BNPL dataset ($N=10,345$; $10$ leakage-audited checkout predictors; $39.05\%$ default prevalence) and a separate historical Taiwanese credit-card benchmark ($N=30,000$; $23$ predictors; $22.12\%$ default prevalence). Across $360$ pre-specified runs ($10$ paired seeds), centralized XGBoost leads discrimination ($0.7113$ BNPL and $0.7821$ UCI ROC-AUC), whereas $K=3$ IID FedAvg-MLP approaches centralized MLP ($0.6985$ vs.\ $0.7004$ BNPL; $0.7771$ vs.\ $0.7779$ UCI). Under $\text{Dir}(0.3)$ heterogeneity ($K=5$), FedAvg-MLP default recall drops sharply ($0.4959\to 0.3789$ BNPL; $0.3788\to 0.2270$ UCI) alongside $25/120$ Round-1 collapses. Across $120$ exploratory supplementary runs, $K=5$ factor isolation shows label skew drives recall and calibration loss while quantity skew causes $0/40$ collapses, and validation ROC-AUC checkpointing eliminates lock-in ($8/40\to 0/40$) but requires coordinator-side validation Platt scaling to restore recall.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Federated learning, Buy Now Pay Later, credit risk, FedAvg, non-IID data, default prediction.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Buy Now, Pay Later (BNPL) point-of-sale installment credit has expanded rapidly across retail e-commerce, creating point-in-time underwriting challenges where lenders must assess default risk within seconds from sparse checkout profiles. Centralized machine learning (ML) ensembles achieve strong credit-scoring discrimination when borrower histories can be aggregated in a single data warehouse, yet data-protection mandates, competitive boundaries, and cross-jurisdictional regulations often prevent competing lenders or regional subsidiaries from pooling raw applicant records.
+
+Federated Learning (FL), notably Federated Averaging (FedAvg) \cite{mcmahan2017fedavg}, offers decentralized training by exchanging model parameters rather than raw loan records. However, financial institutions rarely satisfy independent and identically distributed (IID) assumptions: partner lenders differ in portfolio size (quantity skew), borrower risk concentration (label skew), and feature mix. Furthermore, public BNPL tabular benchmarks frequently bundle post-origination servicing columns (e.g., missed payments or delinquency days) alongside application-time attributes, inflating apparent accuracy unless audited prior to modeling.
+
+To address this gap, we investigate centralized ML versus FedAvg under controlled leakage screening and multi-axis client heterogeneity across a synthetic BNPL dataset \cite{gade2024bnpl} and a separate cross-domain credit-card benchmark \cite{yeh2009uci}. Specifically, we answer five research questions:
+\begin{itemize}
+    \item \textbf{RQ1:} How does FedAvg compare with centralized ML baselines in default discrimination and calibration?
+    \item \textbf{RQ2:} How do IID and Dirichlet non-IID client partitions affect federated performance?
+    \item \textbf{RQ3:} Does label skew or client sample-quantity skew contribute more strongly to FL degradation?
+    \item \textbf{RQ4:} How does scaling client count $K \in \{3, 5, 10\}$ affect predictive performance and payload overhead?
+    \item \textbf{RQ5:} How do validation checkpointing and post-hoc calibration affect convergence stability and default detection?
+\end{itemize}
+Under a pre-specified $360$-run experimental protocol ($10$ paired seeds) plus $120$ exploratory $K=5$ supplementary sensitivity runs, we provide a leakage-audited benchmark of BNPL-style federated risk modeling, disentangle label skew from quantity skew, and diagnose why validation-loss checkpointing collapses under bias drift.
+
+\section{Related Work}
+Recent BNPL default-prediction research operates predominantly in centralized settings. Khalili et al.\ \cite{khalili2026bnpl} benchmarked ensemble classifiers paired with hybrid class balancing (SMOTE-NC and LightGBM) and digital-literacy indicators for centralized BNPL loan default modeling, underscoring sensitivity to class imbalance without addressing decentralized multi-institution training.
+
+In broader credit scoring and tabular benchmarks, privacy-preserving collaborative training has gained traction. Akta\c{s} et al.\ \cite{aktas2026credit} compared centralized learners against FedAvg and F1-weighted federated variants on the Taiwanese credit-card dataset. He et al.\ \cite{he2025invariance} addressed non-IID distribution shifts across decentralized lenders via invariant risk minimization, whereas Wang et al.\ \cite{wang2024federated} introduced federated knowledge transfer for cross-institutional credit scoring. Garst et al.\ \cite{garst2025comparison} conducted an extensive empirical comparison of centralized and federated models across structured datasets and skewness conditions, finding near-parity under balanced splits alongside sensitivity to severe heterogeneity.
+
+Theoretical FL literature explains why heterogeneity destabilizes FedAvg \cite{mcmahan2017fedavg}. Zhao et al.\ \cite{zhao2018noniid} linked non-IID accuracy drops to Earth Mover's Distance weight divergence across clients. Li et al.\ \cite{li2020convergence} proved that non-IID local updates with fixed step sizes incur residual bias floors unless learning rates decay, and Wang et al.\ \cite{wang2020fednova} showed that unequal client sample counts under fixed local epochs induce objective inconsistency. Despite these advances, no prior study isolates label skew from quantity skew alongside checkpointing and calibration failure mechanisms in leakage-audited BNPL default prediction.
+
+\section{Datasets and Methodology}
+
+\subsection{Datasets and Feature Leakage Audit}
+We evaluate two strictly separated datasets; records are never merged, and credit-card outcomes are never presented as real BNPL performance.
+
+\subsubsection{Dataset A (Synthetic BNPL Credit Risk)}
+We inspect \texttt{Buy\_\allowbreak{}Now\_\allowbreak{}Pay\_\allowbreak{}Later\_\allowbreak{}BNPL\_\allowbreak{}CreditRisk\_\allowbreak{}Dataset.xlsx} \cite{gade2024bnpl}: $10,345$ records, $17$ original columns, $10,345$ unique \texttt{user\_id} values across $6$ countries, $6,305$ non-defaults, and $4,040$ defaults ($39.05\%$ prevalence), with zero missing values or duplicates. \emph{This dataset is synthetic with an undocumented target-generation mechanism and does not represent real BNPL borrowers.} For checkout-time prediction, we excluded six columns: \texttt{user\_id}, \texttt{transaction\_date} (an artificial 12-month temporal void), post-origination servicing counts (\texttt{repayment\_delay\_days}, \texttt{missed\_payments}), and two derived risk fields. Audits confirmed \texttt{risk\_score} is a deterministic linear function of \texttt{credit\_score}, \texttt{repayment\_delay\_days}, and \texttt{missed\_payments} ($R^2 = 1.000000$, max residual $1.61 \times 10^{-12}$), while \texttt{customer\_segment} maps deterministically ($100.00\%$ tree accuracy) from \texttt{credit\_score} and \texttt{risk\_score}. Removing these leaves $10$ checkout-time predictors ($22$ encoded dimensions: age, income, credit score, purchase amount, installments, app usage, debt-to-income ratio, employment, category, location), eliminating $+0.0524$ 5-fold CV ROC-AUC inflation ($0.7523$ vs.\ $0.6999$).
+
+\subsubsection{Dataset B (Historical Credit-Card Benchmark)}
+Separately, we evaluate the UCI \textit{Default of Credit Card Clients} dataset \cite{yeh2009uci}: $30,000$ historical Taiwanese credit-card accounts, $23$ predictors ($33$ encoded dimensions) over Apr--Sep 2005 billing/payment records, and binary next-month default ($22.12\%$ prevalence).
+
+\subsection{Models, Partitioning, and Experimental Protocol}
+Within each dataset, we execute $10$ stratified $70\%/15\%/15\%$ splits across paired seeds ($\{42, 101, \dots, 909\}$), fitting \texttt{StandardScaler} and full-rank one-hot encoding exclusively on training splits and training with unweighted binary cross-entropy (no SMOTE). Centralized baselines comprise $L_2$ Logistic Regression (\texttt{sklearn} L-BFGS with validation-tuned $C$; plus PyTorch SGD), Random Forest, XGBoost \cite{chen2016xgboost} (\texttt{hist}, validation-tuned), and a PyTorch MLP ($d \to 64 \to 32 \to 1$, LayerNorm, ReLU, Dropout $0.2$; $3,777$ BNPL / $4,481$ UCI parameters), avoiding BatchNorm to prevent statistic drift.
+
+For FL, FedAvg \cite{mcmahan2017fedavg} aggregates \textbf{FedAvg-LR} ($23$/$34$ parameters) and \textbf{FedAvg-MLP} weights via $\theta^{(r)} = \sum_{k=1}^K (n_k/N)\theta_k^{(r)}$ over $R=50$ rounds ($E=2$, batch size $64$, stateless SGD $\eta=0.05$ LR / $\eta=0.02$ MLP, weight decay $10^{-4}$, validation BCE stopping with \texttt{min\_rounds=15}, \texttt{patience=10}). The pre-specified $360$-run matrix ($100$ centralized + $260$ FL) evaluates:
+\begin{itemize}
+    \item \textbf{IID ($K \in \{3, 5, 10\}$):} Stratified balanced client splits.
+    \item \textbf{Dirichlet Non-IID ($\alpha=0.3$, $K \in \{3, 5, 10\}$):} Class-wise Dirichlet allocation ($n_k \ge 50$, both classes present), jointly causing label and size skew ($n_k \in [79, 4559]$ BNPL $K=5$; $[132, 15253]$ UCI $K=5$).
+    \item \textbf{BNPL Geographic ($K=6$):} Six country cohorts (near-IID empirically: $\chi^2 = 2.134, p = 0.830$, mean $\text{JSD} = 7.3 \times 10^{-5}$ bits).
+\end{itemize}
+
+Two \textbf{exploratory supplementary matrices} at $K=5$ ($120$ runs) isolate mechanisms without altering primary results:
+\begin{itemize}
+    \item \textbf{Tier 1 Factor Isolation ($80$ runs):} \texttt{quantity\_\allowbreak{}skew\_\allowbreak{}only\_\allowbreak{}k5} matches the exact \texttt{non\_\allowbreak{}iid\_\allowbreak{}a0.3\_\allowbreak{}k5} size vector (mean Gini $0.3843$ BNPL / $0.3855$ UCI, mean $\text{JSD}=0.00000$); \texttt{label\_\allowbreak{}skew\_\allowbreak{}only\_\allowbreak{}k5} enforces equal client sizes ($\text{Gini} \le 0.0001$) with label skew (mean $\text{JSD}=0.12024$ BNPL / $0.10551$ UCI).
+    \item \textbf{Tier 2 Checkpointing \& Calibration ($40$ runs):} Uses identical stateless SGD and \texttt{non\_iid\_a0.3\_k5} splits, selecting checkpoints by validation ROC-AUC (\emph{Val AUC Uncal.}) plus validation-only 1D Platt scaling \cite{platt1999probabilistic} fitted strictly on validation logits (\emph{Val AUC + Platt}). \emph{Both checkpointing and Platt scaling depend on pooled coordinator-side validation data rather than decentralized validation.}
+\end{itemize}
+
+\subsection{Evaluation Metrics and Statistical Testing}
+Models are evaluated on untouched test splits using ROC-AUC, PR-AUC, Brier score, 10-bin Expected Calibration Error (ECE), and threshold $t=0.50$ Default Recall and F1. Primary paired comparisons ($n=10$ seeds) use two-sided exact Wilcoxon signed-rank tests with micro-family ($p_{\text{micro}}$) and broader group-level ($p_{\text{grp}}$) Holm--Bonferroni corrections plus Holm-adjusted Friedman tests across $K$. To assess sensitivity to overlapping $70/15/15$ splits ($n_{\text{test}}/n_{\text{train}} = 0.2143$), we report exploratory Nadeau--Bengio \cite{nadeau2003inference} resampled $t$-tests ($\text{SE} \times 1.773$) without presenting unadjusted $p_{\text{NB}}$ values as multiplicity-adjusted confirmations.
+
+\begin{table*}[t]
+\centering
+\caption{Primary 360-Run Performance Summary Across Datasets (Mean $\pm$ SD, $10$ Paired Seeds, Threshold $t=0.50$)}
+\label{tab:primary_results}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccc}
+\toprule
+Dataset & Model / Regime & ROC-AUC & PR-AUC & Recall ($0.50$) & F1 ($0.50$) & ECE \\
+\midrule
+BNPL (Synth.) & Centralized XGBoost & \textbf{0.7113 $\pm$ 0.0080} & \textbf{0.5595 $\pm$ 0.0168} & 0.4228 $\pm$ 0.0416 & 0.4843 $\pm$ 0.0268 & 0.0233 \\
+BNPL (Synth.) & Centralized LR (sklearn) & 0.7014 $\pm$ 0.0050 & 0.5461 $\pm$ 0.0104 & 0.4455 $\pm$ 0.0126 & 0.4929 $\pm$ 0.0089 & 0.0443 \\
+BNPL (Synth.) & Centralized Random Forest & 0.6987 $\pm$ 0.0100 & 0.5435 $\pm$ 0.0157 & 0.4053 $\pm$ 0.0316 & 0.4662 $\pm$ 0.0206 & 0.0243 \\
+BNPL (Synth.) & Centralized MLP (PyTorch) & 0.7004 $\pm$ 0.0104 & 0.5481 $\pm$ 0.0155 & 0.4244 $\pm$ 0.0620 & 0.4749 $\pm$ 0.0376 & 0.0190 \\
+BNPL (Synth.) & FedAvg-MLP (IID, $K=3$) & 0.6985 $\pm$ 0.0086 & 0.5440 $\pm$ 0.0153 & \textbf{0.5165 $\pm$ 0.0521} & \textbf{0.5247 $\pm$ 0.0249} & 0.0213 \\
+BNPL (Synth.) & FedAvg-MLP (IID, $K=5$) & 0.6925 $\pm$ 0.0108 & 0.5351 $\pm$ 0.0171 & 0.4959 $\pm$ 0.0625 & 0.5095 $\pm$ 0.0332 & \textbf{0.0185} \\
+BNPL (Synth.) & FedAvg-MLP (IID, $K=10$) & 0.6821 $\pm$ 0.0143 & 0.5203 $\pm$ 0.0198 & 0.4521 $\pm$ 0.0655 & 0.4811 $\pm$ 0.0412 & 0.0190 \\
+BNPL (Synth.) & FedAvg-MLP (Geographic, $K=6$) & 0.6904 $\pm$ 0.0125 & 0.5315 $\pm$ 0.0189 & 0.4771 $\pm$ 0.0535 & 0.5005 $\pm$ 0.0299 & 0.0197 \\
+BNPL (Synth.) & FedAvg-MLP (Non-IID $\alpha=0.3, K=5$) & 0.6900 $\pm$ 0.0116 & 0.5307 $\pm$ 0.0178 & 0.3789 $\pm$ 0.0846 & 0.4382 $\pm$ 0.0595 & 0.0374 \\
+\midrule
+UCI (Credit) & Centralized XGBoost & \textbf{0.7821 $\pm$ 0.0080} & \textbf{0.5585 $\pm$ 0.0169} & 0.3682 $\pm$ 0.0141 & 0.4763 $\pm$ 0.0138 & 0.0135 \\
+UCI (Credit) & Centralized Random Forest & 0.7805 $\pm$ 0.0075 & 0.5567 $\pm$ 0.0161 & 0.3618 $\pm$ 0.0129 & 0.4701 $\pm$ 0.0134 & 0.0155 \\
+UCI (Credit) & Centralized LR (sklearn) & 0.7231 $\pm$ 0.0068 & 0.5058 $\pm$ 0.0163 & 0.2426 $\pm$ 0.0140 & 0.3613 $\pm$ 0.0178 & 0.0506 \\
+UCI (Credit) & Centralized MLP (PyTorch) & 0.7779 $\pm$ 0.0070 & 0.5540 $\pm$ 0.0145 & 0.3711 $\pm$ 0.0173 & 0.4775 $\pm$ 0.0147 & \textbf{0.0124} \\
+UCI (Credit) & FedAvg-MLP (IID, $K=3$) & 0.7771 $\pm$ 0.0067 & 0.5528 $\pm$ 0.0137 & 0.3742 $\pm$ 0.0155 & 0.4802 $\pm$ 0.0156 & 0.0130 \\
+UCI (Credit) & FedAvg-MLP (IID, $K=5$) & 0.7745 $\pm$ 0.0062 & 0.5491 $\pm$ 0.0136 & 0.3788 $\pm$ 0.0135 & \textbf{0.4821 $\pm$ 0.0123} & 0.0136 \\
+UCI (Credit) & FedAvg-MLP (IID, $K=10$) & 0.7699 $\pm$ 0.0060 & 0.5445 $\pm$ 0.0149 & \textbf{0.3797 $\pm$ 0.0130} & 0.4817 $\pm$ 0.0114 & 0.0154 \\
+UCI (Credit) & FedAvg-MLP (Non-IID $\alpha=0.3, K=5$) & 0.7504 $\pm$ 0.0405 & 0.5127 $\pm$ 0.0564 & 0.2270 $\pm$ 0.1466 & 0.3130 $\pm$ 0.1907 & 0.0846 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_centralized_vs_fl_noniid.pdf}
+\caption{ROC-AUC and Default Recall@$0.50$ across centralized baselines and FedAvg-MLP regimes ($10$ paired seeds). Under IID $K=3$, FedAvg-MLP closely tracks centralized MLP, whereas $\text{Dir}(0.3)$ heterogeneity sharply degrades default recall across both datasets.}
+\label{fig:centralized_vs_fl}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Tier 1 Exploratory Factor Isolation at $K=5$ ($80$ Supplementary Runs + Primary $K=5$ Baselines, Mean $\pm$ SD, $t=0.50$)}
+\label{tab:tier1_results}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lllccccc}
+\toprule
+Dataset & Model & Condition & ROC-AUC & Recall ($0.50$) & F1 ($0.50$) & ECE & R1 Collapses \\
+\midrule
+BNPL & FedAvg-LR & IID (Primary Baseline) & 0.6951 $\pm$ 0.0050 & 0.4178 $\pm$ 0.0151 & 0.4707 $\pm$ 0.0105 & 0.0461 $\pm$ 0.0081 & 0/10 \\
+BNPL & FedAvg-LR & Quantity-Skew Only & 0.6968 $\pm$ 0.0055 & 0.4266 $\pm$ 0.0204 & 0.4781 $\pm$ 0.0160 & 0.0437 $\pm$ 0.0066 & 0/10 \\
+BNPL & FedAvg-LR & Label-Skew Only & 0.6951 $\pm$ 0.0052 & 0.3540 $\pm$ 0.0332 & 0.4293 $\pm$ 0.0269 & 0.0470 $\pm$ 0.0079 & 0/10 \\
+BNPL & FedAvg-LR & Joint Non-IID (Primary) & 0.6931 $\pm$ 0.0074 & 0.2125 $\pm$ 0.1340 & 0.2849 $\pm$ 0.1460 & 0.0734 $\pm$ 0.0236 & 1/10 \\
+\midrule
+BNPL & FedAvg-MLP & IID (Primary Baseline) & 0.6925 $\pm$ 0.0108 & 0.4959 $\pm$ 0.0625 & 0.5095 $\pm$ 0.0332 & 0.0185 $\pm$ 0.0059 & 0/10 \\
+BNPL & FedAvg-MLP & Quantity-Skew Only & 0.6952 $\pm$ 0.0113 & 0.4995 $\pm$ 0.0557 & 0.5135 $\pm$ 0.0301 & 0.0214 $\pm$ 0.0068 & 0/10 \\
+BNPL & FedAvg-MLP & Label-Skew Only & 0.6851 $\pm$ 0.0144 & 0.4013 $\pm$ 0.1470 & 0.4385 $\pm$ 0.1383 & 0.0542 $\pm$ 0.0242 & 0/10 \\
+BNPL & FedAvg-MLP & Joint Non-IID (Primary) & 0.6900 $\pm$ 0.0116 & 0.3789 $\pm$ 0.0846 & 0.4382 $\pm$ 0.0595 & 0.0374 $\pm$ 0.0264 & 0/10 \\
+\midrule
+UCI & FedAvg-LR & IID (Primary Baseline) & 0.7210 $\pm$ 0.0065 & 0.2370 $\pm$ 0.0167 & 0.3558 $\pm$ 0.0215 & 0.0517 $\pm$ 0.0048 & 0/10 \\
+UCI & FedAvg-LR & Quantity-Skew Only & 0.7209 $\pm$ 0.0064 & 0.2358 $\pm$ 0.0167 & 0.3548 $\pm$ 0.0210 & 0.0523 $\pm$ 0.0051 & 0/10 \\
+UCI & FedAvg-LR & Label-Skew Only & 0.7164 $\pm$ 0.0129 & 0.0402 $\pm$ 0.0143 & 0.0759 $\pm$ 0.0260 & 0.0544 $\pm$ 0.0068 & 1/10 \\
+UCI & FedAvg-LR & Joint Non-IID (Primary) & 0.7073 $\pm$ 0.0144 & 0.0900 $\pm$ 0.0930 & 0.1447 $\pm$ 0.1427 & 0.0693 $\pm$ 0.0310 & 5/10 \\
+\midrule
+UCI & FedAvg-MLP & IID (Primary Baseline) & 0.7745 $\pm$ 0.0062 & 0.3788 $\pm$ 0.0135 & 0.4821 $\pm$ 0.0123 & 0.0136 $\pm$ 0.0024 & 0/10 \\
+UCI & FedAvg-MLP & Quantity-Skew Only & 0.7759 $\pm$ 0.0061 & 0.3784 $\pm$ 0.0144 & 0.4820 $\pm$ 0.0139 & 0.0143 $\pm$ 0.0048 & 0/10 \\
+UCI & FedAvg-MLP & Label-Skew Only & 0.7569 $\pm$ 0.0171 & 0.1866 $\pm$ 0.0745 & 0.2895 $\pm$ 0.1016 & 0.1078 $\pm$ 0.0200 & 0/10 \\
+UCI & FedAvg-MLP & Joint Non-IID (Primary) & 0.7504 $\pm$ 0.0405 & 0.2270 $\pm$ 0.1466 & 0.3130 $\pm$ 0.1907 & 0.0846 $\pm$ 0.0617 & 2/10 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results and Discussion}
+
+\subsection{Centralized vs.\ Federated Performance (RQ1)}
+Table~\ref{tab:primary_results} and Fig.~\ref{fig:centralized_vs_fl} summarize the $360$-run benchmark. Centralized XGBoost achieves the strongest overall discrimination on both datasets: $0.7113 \pm 0.0080$ ROC-AUC ($0.5595 \pm 0.0168$ PR-AUC) on synthetic BNPL and $0.7821 \pm 0.0080$ ROC-AUC ($0.5585 \pm 0.0169$ PR-AUC) on UCI, outperforming centralized PyTorch MLP on both BNPL ($p_{\text{grp}} = 0.0137$, exploratory $p_{\text{NB}} = 0.0986$) and UCI ($p_{\text{grp}} = 0.0195$, $p_{\text{NB}} = 0.0261$). Tree ensembles thus retain a consistent centralized tabular advantage, and FedAvg does not surpass centralized XGBoost in overall ROC-AUC.
+
+Comparing matched PyTorch models under $K=3$ IID federation, FedAvg-MLP closely approaches centralized MLP on both BNPL ($0.6985$ vs.\ $0.7004$ ROC-AUC, $p_{\text{micro}} = 0.4316$, $p_{\text{grp}} = 0.8633$) and UCI ($0.7771$ vs.\ $0.7779$ ROC-AUC, $p_{\text{micro}} = 0.1934$, $p_{\text{grp}} = 0.7734$). Across the six near-IID BNPL country silos (\texttt{geo\_k6}), FedAvg-MLP reaches $0.6904 \pm 0.0125$ ROC-AUC ($p_{\text{raw}} = 0.0195, p_{\text{grp}} = 0.0977$ vs.\ centralized MLP).
+
+\subsection{Impact of Non-IID Heterogeneity (RQ2)}
+Joint Dirichlet skew ($\alpha=0.3$) degrades minority default-class detection and probability calibration even when rank ordering appears comparatively resilient on BNPL. At $K=5$, FedAvg-MLP default recall at $t=0.50$ falls from $0.4959$ (IID) to $0.3789$ (Non-IID) on BNPL ($p_{\text{micro}} = 0.0176, p_{\text{grp}} = 0.0234, p_{\text{NB}} = 0.0410$) and from $0.3788$ to $0.2270$ on UCI ($p_{\text{micro}} = 0.0059, p_{\text{grp}} = 0.0117, p_{\text{NB}} = 0.1137$), with ECE worsening from $0.0185$ to $0.0374$ (BNPL) and $0.0136$ to $0.0846$ (UCI). BNPL FedAvg-LR experiences an even larger $K=5$ recall drop ($0.4178 \to 0.2125, p_{\text{micro}} = 0.0117, p_{\text{grp}} = 0.0234, p_{\text{NB}} = 0.0274$). While UCI FedAvg-MLP ROC-AUC also declines at $K=5$ ($0.7745 \to 0.7504, p_{\text{micro}} = 0.0273, p_{\text{grp}} = 0.0586, p_{\text{NB}} = 0.3464$), BNPL FedAvg-MLP ROC-AUC shows no significant $K=5$ difference ($0.6925 \to 0.6900, p_{\text{micro}} = 1.000$). Crucially, across the $120$ non-IID primary runs, $25$ runs ($20.8\%$) restored Round-1 checkpoints because validation BCE loss rose after Round 1, yielding $7$ zero-recall runs at $t=0.50$ versus $0/140$ collapses in IID/geographic FL.
+
+\subsection{Label Skew vs.\ Quantity Skew Isolation (RQ3)}
+Table~\ref{tab:tier1_results} and Fig.~\ref{fig:tier1_tier2}(a) present the $80$ exploratory $K=5$ factor-isolation runs. Under \texttt{quantity\_skew\_only\_k5}, where client sizes remain heavily skewed (Gini $0.3843$ BNPL; $0.3855$ UCI) but class priors match, \textbf{$0/40$ runs collapsed to Round 1}, and \textbf{no statistically significant degradation was detected against \texttt{iid\_k5}} across any dataset, model, or metric (all Holm $p \ge 0.0645$, $p_{\text{NB}} \ge 0.1348$).
+
+By contrast, \texttt{label\_skew\_only\_k5} with equal client sizes drives substantial default-recall and calibration loss: UCI FedAvg-MLP recall falls from $0.3788$ to $0.1866$ ($p_{\text{Holm}} = 0.0234, p_{\text{NB}} = 0.0008$), ROC-AUC falls from $0.7745$ to $0.7569$ ($p_{\text{Holm}} = 0.0234, p_{\text{NB}} = 0.0396$), and ECE worsens from $0.0136$ to $0.1078$ ($p_{\text{Holm}} = 0.0234, p_{\text{NB}} < 0.0001$). Label skew alone likewise degrades UCI FedAvg-LR recall ($0.2370 \to 0.0402, p_{\text{Holm}} = 0.0234$), BNPL FedAvg-LR recall ($0.4178 \to 0.3540, p_{\text{Holm}} = 0.0234, p_{\text{NB}} = 0.0019$), and BNPL FedAvg-MLP ECE ($0.0185 \to 0.0542, p_{\text{Holm}} = 0.0234, p_{\text{NB}} = 0.0306$). Combining label and quantity skew in \texttt{non\_iid\_a0.3\_k5} increases observed Round-1 collapses from $1/40$ (\texttt{label\_skew\_only\_k5}) to $8/40$ (\texttt{non\_iid\_a0.3\_k5}) and widens UCI FedAvg-MLP ROC-AUC dispersion ($\text{SD } 0.0171 \to 0.0405$), consistent with unequal local update counts under fixed $E=2, B=64$ \cite{wang2020fednova}. However, the $2\times 2$ factorial interaction contrasts were \textbf{not statistically significant after Holm correction} ($p_{\text{Holm}} \ge 0.0879$), so the amplification of collapses and variance is reported descriptively rather than as a statistically confirmed interaction.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig2_tier1_tier2_sensitivity.pdf}
+\caption{Exploratory sensitivity analyses at $K=5$: (a) Tier 1 factorial isolation showing label skew—not quantity skew—drives recall and calibration loss; (b) Tier 2 ROC-AUC checkpointing fixes Round-1 lock-in ($8/40 \to 0/40$) but requires coordinator-side validation Platt scaling to restore recall and ECE.}
+\label{fig:tier1_tier2}
+\end{figure*}
+
+\subsection{Client-Count Scaling and Communication Overhead (RQ4)}
+Under IID partitioning, Friedman tests across $K \in \{3, 5, 10\}$ show statistically significant monotonic ROC-AUC declines for BNPL FedAvg-LR ($0.6981 \to 0.6898$, $p_{\text{Holm}} = 0.0018$), BNPL FedAvg-MLP ($0.6985 \to 0.6821$, $p_{\text{Holm}} = 0.0018$), and UCI FedAvg-MLP ($0.7771 \to 0.7699$, $p_{\text{Holm}} = 0.0018$). At $K=10$ IID, the FedAvg-MLP deficit versus centralized MLP is statistically significant under both primary Holm and unadjusted Nadeau--Bengio tests on BNPL ($p_{\text{grp}} = 0.0410, p_{\text{NB}} = 0.0376$) and UCI ($p_{\text{grp}} = 0.0469, p_{\text{NB}} = 0.0089$). Under Non-IID skew, high cross-seed variance renders all Friedman tests across $K$ non-significant ($p_{\text{Holm}} = 1.000$). Analytical uncompressed \texttt{float32} communication remains modest ($0.008$--$0.130$~MiB for FedAvg-LR and $1.30$--$17.09$~MiB for FedAvg-MLP per run), indicating bandwidth is secondary to heterogeneity for tabular credit models.
+
+\subsection{Checkpointing and Calibration Sensitivity (RQ5)}
+Table~\ref{tab:tier2_results} and Fig.~\ref{fig:tier1_tier2}(b) report the $40$ exploratory Tier 2 runs on \texttt{non\_iid\_a0.3\_k5}. Switching checkpointing from validation BCE loss to validation ROC-AUC eliminated all Round-1 lock-ins ($8/40 \to 0/40$), extending mean selected rounds on UCI from $12.1 \to 38.4$ (FedAvg-LR) and $26.2 \to 37.1$ (FedAvg-MLP). It significantly improved UCI FedAvg-MLP ROC-AUC ($0.7504 \to 0.7656, p_{\text{raw}} = 0.0039, p_{\text{Holm}} = 0.0156$) and raised UCI FedAvg-LR ROC-AUC ($0.7073 \to 0.7190$, though $p_{\text{raw}} = 0.0273$ gave $p_{\text{Holm}} = 0.0586$). Crucially, uncalibrated ROC-AUC checkpointing \emph{did not} resolve recall or ECE degradation ($0.2243$ recall and $0.0908$ ECE on UCI FedAvg-MLP). Only post-hoc validation-only Platt scaling \cite{platt1999probabilistic} corrected negative logit bias, restoring BNPL FedAvg-LR recall ($0.2125 \to 0.4201, p_{\text{Holm}} = 0.0156$) and improving UCI FedAvg-MLP recall ($0.2270 \to 0.3459, p_{\text{Holm}} = 0.0312$), F1 ($0.3130 \to 0.4546, p_{\text{Holm}} = 0.0156$), and ECE ($0.0846 \to 0.0122, p_{\text{Holm}} = 0.0117$). Because Platt scaling depends on pooled coordinator-side validation logits, fully decentralized deployment remains future work.
+
+\begin{table}[t]
+\centering
+\caption{Tier 2 Exploratory Checkpointing Sensitivity on Non-IID $K=5$ ($40$ Runs + Orig.\ Baseline, Mean)}
+\label{tab:tier2_results}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{llccccc}
+\toprule
+Data/Mod & Criterion & Rd/R1 & AUC & Rec & F1 & ECE \\
+\midrule
+BNPL LR & BCE (Orig.) & 40.5/1 & 0.6931 & 0.2125 & 0.2849 & 0.0734 \\
+BNPL LR & AUC (Uncal.) & 48.5/0 & 0.6952 & 0.2050 & 0.2760 & 0.0796 \\
+BNPL LR & AUC+Platt & 48.5/0 & 0.6952 & 0.4201 & 0.4712 & 0.0462 \\
+\midrule
+BNPL MLP & BCE (Orig.) & 37.0/0 & 0.6900 & 0.3789 & 0.4382 & 0.0374 \\
+BNPL MLP & AUC (Uncal.) & 41.4/0 & 0.6903 & 0.3825 & 0.4318 & 0.0452 \\
+BNPL MLP & AUC+Platt & 41.4/0 & 0.6903 & 0.4056 & 0.4585 & 0.0294 \\
+\midrule
+UCI LR & BCE (Orig.) & 12.1/5 & 0.7073 & 0.0900 & 0.1447 & 0.0693 \\
+UCI LR & AUC (Uncal.) & 38.4/0 & 0.7190 & 0.0854 & 0.1394 & 0.0831 \\
+UCI LR & AUC+Platt & 38.4/0 & 0.7190 & 0.2228 & 0.3385 & 0.0524 \\
+\midrule
+UCI MLP & BCE (Orig.) & 26.2/2 & 0.7504 & 0.2270 & 0.3130 & 0.0846 \\
+UCI MLP & AUC (Uncal.) & 37.1/0 & 0.7656 & 0.2243 & 0.3118 & 0.0908 \\
+UCI MLP & AUC+Platt & 37.1/0 & 0.7656 & 0.3459 & 0.4546 & 0.0122 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Across $360$ pre-specified runs and $120$ exploratory sensitivity runs, centralized XGBoost remains the strongest predictor ($0.7113$ BNPL and $0.7821$ UCI ROC-AUC), whereas $K=3$ IID FedAvg-MLP approaches centralized MLP ($0.6985$ and $0.7771$ ROC-AUC) with modest communication overhead ($<18$~MiB). Under $\text{Dir}(0.3)$ heterogeneity, FedAvg suffers significant default-recall and calibration degradation ($0.4959 \to 0.3789$ BNPL; $0.3788 \to 0.2270$ UCI at $K=5$) and Round-1 collapses ($25/120$). Exploratory isolation shows label skew drives this degradation, while no statistically significant degradation was detected in tested quantity-skew-only configurations; validation ROC-AUC checkpointing eliminates Round-1 lock-in ($8/40 \to 0/40$) but requires coordinator validation Platt scaling to restore default recall.
+
+Key limitations qualify these results: Dataset A is synthetic with an undocumented target-generation mechanism; Dataset B is historical credit-card data that does not establish commercial BNPL performance; federated clients were simulated locally without formal differential privacy or secure aggregation; and validation monitoring plus Platt scaling relied on pooled coordinator-side validation splits.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

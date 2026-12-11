@@ -1,0 +1,1160 @@
+{
+  "bnpl": {
+    "rows": 10345,
+    "columns": 17,
+    "sha256": "e846fadf82549e17b27ec34e4fc26334abb665732b819a228ed01cb82ea0ee3a",
+    "target_counts": {
+      "0": 6305,
+      "1": 4040
+    },
+    "target_rate": 0.39052682455292415,
+    "monthly_counts": {
+      "2023-01": 899,
+      "2023-02": 823,
+      "2023-03": 895,
+      "2023-04": 858,
+      "2023-05": 808,
+      "2023-06": 862,
+      "2024-07": 874,
+      "2024-08": 868,
+      "2024-09": 876,
+      "2024-10": 853,
+      "2024-11": 868,
+      "2024-12": 861
+    },
+    "missing_months": [
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06"
+    ],
+    "risk_score_identity": {
+      "intercept": 340.00000000000176,
+      "coefs": [
+        -0.4000000000000039,
+        1.9999999999999978,
+        20.0
+      ],
+      "r2": 1.0,
+      "max_err": 1.6058265828178264e-12
+    },
+    "dti_identity": {
+      "max_err": 9.974659986866641e-17,
+      "corr": 1.0
+    },
+    "customer_segment_tree": {
+      "accuracy": 1.0,
+      "rules": "|--- credit_score <= 550.50\n|   |--- credit_score <= 300.50\n|   |   |--- risk_score <= 259.00\n|   |   |   |--- class: Medium Risk\n|   |   |--- risk_score >  259.00\n|   |   |   |--- class: High Risk\n|   |--- credit_score >  300.50\n|   |   |--- class: High Risk\n|--- credit_score >  550.50\n|   |--- credit_score <= 700.50\n|   |   |--- class: Medium Risk\n|   |--- credit_score >  700.50\n|   |   |--- class: Low Risk\n"
+    },
+    "anomalies": {
+      "purchase_amount_5000_count": 6053,
+      "purchase_amount_5000_pct": 0.5851135814403093,
+      "credit_score_300_count": 1373,
+      "credit_score_300_pct": 0.13272112131464475
+    },
+    "cv_auc_comparison": {
+      "app_lr_mean": 0.6998975353522663,
+      "app_lr_std": 0.005806287680592659,
+      "app_rf_mean": 0.6951567787627295,
+      "app_rf_std": 0.004895900047074891,
+      "leaky_lr_mean": 0.7522697293519995,
+      "leaky_lr_std": 0.005735768068448755,
+      "leaky_dt_mean": 0.7651042116503481,
+      "leaky_dt_std": 0.003064313662343708
+    },
+    "location_chi2": {
+      "chi2": 2.134299175704116,
+      "p": 0.830267460033539
+    },
+    "location_kruskal": {
+      "age": {
+        "H": 15.149594446426587,
+        "p": 0.009741907395548222
+      },
+      "monthly_income": {
+        "H": 4.199991475895929,
+        "p": 0.5209961482262566
+      },
+      "credit_score": {
+        "H": 2.712400898941047,
+        "p": 0.7442211313844531
+      },
+      "purchase_amount": {
+        "H": 2.405437858473946,
+        "p": 0.7906640418267706
+      },
+      "bnpl_installments": {
+        "H": 3.1790324982743208,
+        "p": 0.6724063963406243
+      },
+      "app_usage_frequency": {
+        "H": 6.728908188008236,
+        "p": 0.24159493602938764
+      },
+      "debt_to_income_ratio": {
+        "H": 4.674774640617069,
+        "p": 0.45684494964202904
+      }
+    },
+    "country_stats": [
+      {
+        "location": "Australia",
+        "count": 1722,
+        "defaults": 670,
+        "default_rate": 0.389082462253194,
+        "mean_age": 38.64169570267131,
+        "mean_income": 35732.32967479675,
+        "mean_credit_score": 451.29500580720094,
+        "mean_purchase": 3982.163315911731
+      },
+      {
+        "location": "Canada",
+        "count": 1740,
+        "defaults": 675,
+        "default_rate": 0.3879310344827586,
+        "mean_age": 38.791954022988506,
+        "mean_income": 34116.20456896552,
+        "mean_credit_score": 444.89540229885057,
+        "mean_purchase": 3964.9092471264366
+      },
+      {
+        "location": "Germany",
+        "count": 1760,
+        "defaults": 709,
+        "default_rate": 0.4028409090909091,
+        "mean_age": 38.69715909090909,
+        "mean_income": 34692.68272727273,
+        "mean_credit_score": 445.66136363636366,
+        "mean_purchase": 3989.063965909091
+      },
+      {
+        "location": "India",
+        "count": 1723,
+        "defaults": 656,
+        "default_rate": 0.3807312826465467,
+        "mean_age": 39.110272780034826,
+        "mean_income": 35090.423598374924,
+        "mean_credit_score": 447.12652350551366,
+        "mean_purchase": 4004.5802147417294
+      },
+      {
+        "location": "UK",
+        "count": 1664,
+        "defaults": 658,
+        "default_rate": 0.3954326923076923,
+        "mean_age": 37.58954326923077,
+        "mean_income": 35673.60168269231,
+        "mean_credit_score": 451.43149038461536,
+        "mean_purchase": 3975.5936899038466
+      },
+      {
+        "location": "USA",
+        "count": 1736,
+        "defaults": 672,
+        "default_rate": 0.3870967741935484,
+        "mean_age": 38.49078341013825,
+        "mean_income": 35053.671324884795,
+        "mean_credit_score": 448.8415898617512,
+        "mean_purchase": 3960.0585483870964
+      }
+    ],
+    "categorical_tests": {
+      "employment_type": {
+        "chi2": 418.8147745861966,
+        "p": 1.8599940693826087e-90,
+        "class_rates": {
+          "Salaried": {
+            "count": 2632,
+            "default_rate": 0.3271276595744681
+          },
+          "Self-Employed": {
+            "count": 2550,
+            "default_rate": 0.26235294117647057
+          },
+          "Student": {
+            "count": 2531,
+            "default_rate": 0.4855788225997629
+          },
+          "Unemployed": {
+            "count": 2632,
+            "default_rate": 0.4867021276595745
+          }
+        }
+      },
+      "product_category": {
+        "chi2": 6.444929782673739,
+        "p": 0.16829349389197706,
+        "class_rates": {
+          "Beauty": {
+            "count": 2072,
+            "default_rate": 0.37934362934362936
+          },
+          "Electronics": {
+            "count": 2085,
+            "default_rate": 0.3899280575539568
+          },
+          "Fashion": {
+            "count": 2166,
+            "default_rate": 0.41043397968605727
+          },
+          "Home": {
+            "count": 2052,
+            "default_rate": 0.39473684210526316
+          },
+          "Sports": {
+            "count": 1970,
+            "default_rate": 0.3766497461928934
+          }
+        }
+      },
+      "location": {
+        "chi2": 2.134299175704116,
+        "p": 0.830267460033539,
+        "class_rates": {
+          "Australia": {
+            "count": 1722,
+            "default_rate": 0.389082462253194
+          },
+          "Canada": {
+            "count": 1740,
+            "default_rate": 0.3879310344827586
+          },
+          "Germany": {
+            "count": 1760,
+            "default_rate": 0.4028409090909091
+          },
+          "India": {
+            "count": 1723,
+            "default_rate": 0.3807312826465467
+          },
+          "UK": {
+            "count": 1664,
+            "default_rate": 0.3954326923076923
+          },
+          "USA": {
+            "count": 1736,
+            "default_rate": 0.3870967741935484
+          }
+        }
+      },
+      "customer_segment": {
+        "chi2": 1313.4519644225174,
+        "p": 6.130978641213953e-286,
+        "class_rates": {
+          "High Risk": {
+            "count": 7569,
+            "default_rate": 0.49557405205443256
+          },
+          "Low Risk": {
+            "count": 576,
+            "default_rate": 0.06076388888888889
+          },
+          "Medium Risk": {
+            "count": 2200,
+            "default_rate": 0.11545454545454545
+          }
+        }
+      }
+    },
+    "numeric_stats": [
+      {
+        "dataset": "bnpl",
+        "feature": "age",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 42,
+        "mean": 38.5598840019333,
+        "std": 12.131789333738283,
+        "min": 18.0,
+        "q25": 28.0,
+        "median": 39.0,
+        "q75": 49.0,
+        "max": 59.0,
+        "skewness": -0.007356522699228928,
+        "mean_class0": 39.29500396510706,
+        "mean_class1": 37.412623762376235,
+        "pearson_r_target": -0.07570180085448594,
+        "spearman_r_target": -0.0756218696516161,
+        "spearman_p": 1.3434306526495814e-14,
+        "mutual_info": 0.0,
+        "mannwhitney_p": 1.4581442910037553e-14,
+        "ks_stat": 0.06838965617418208,
+        "ks_p": 1.8439077570660499e-10
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "monthly_income",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 9984,
+        "mean": 35053.381897535044,
+        "std": 27084.5172774018,
+        "min": 5000.0,
+        "q25": 12207.02,
+        "median": 23800.52,
+        "q75": 55276.93,
+        "max": 145767.12,
+        "skewness": 0.8146643550746755,
+        "mean_class0": 40997.076727993655,
+        "mean_class1": 25777.392811881185,
+        "pearson_r_target": -0.27416263027191096,
+        "spearman_r_target": -0.24213300464963886,
+        "spearman_p": 6.537137056778647e-138,
+        "mutual_info": 0.046761939383120454,
+        "mannwhitney_p": 6.614049928327033e-134,
+        "ks_stat": 0.26325268331749907,
+        "ks_p": 1.6267606933580201e-150
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "credit_score",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 534,
+        "mean": 448.17612373127116,
+        "std": 136.51833188370532,
+        "min": 300.0,
+        "q25": 332.0,
+        "median": 403.0,
+        "q75": 547.0,
+        "max": 850.0,
+        "skewness": 0.7992272535365138,
+        "mean_class0": 483.6069785884219,
+        "mean_class1": 392.8811881188119,
+        "pearson_r_target": -0.3242377017210607,
+        "spearman_r_target": -0.3029469839162398,
+        "spearman_p": 1.6055597792937893e-218,
+        "mutual_info": 0.07876140451160918,
+        "mannwhitney_p": 1.8461091142687314e-208,
+        "ks_stat": 0.32625980480680905,
+        "ks_p": 1.7974036054816813e-232
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "purchase_amount",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 4011,
+        "mean": 3979.4027211213147,
+        "std": 1500.828482947508,
+        "min": 100.0,
+        "q25": 2990.72,
+        "median": 5000.0,
+        "q75": 5000.0,
+        "max": 5000.0,
+        "skewness": -1.2079769664141364,
+        "mean_class0": 4097.0266122125295,
+        "mean_class1": 3795.833752475248,
+        "pearson_r_target": -0.09791231824145226,
+        "spearman_r_target": -0.11564921569172602,
+        "spearman_p": 3.860792090708357e-32,
+        "mutual_info": 0.004129224112967567,
+        "mannwhitney_p": 6.115497741022542e-32,
+        "ks_stat": 0.12193999733042293,
+        "ks_p": 2.3835153745891615e-32
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "bnpl_installments",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 4,
+        "mean": 7.47752537457709,
+        "std": 3.3628673915218625,
+        "min": 3.0,
+        "q25": 3.0,
+        "median": 9.0,
+        "q75": 9.0,
+        "max": 12.0,
+        "skewness": 0.0006004738901362611,
+        "mean_class0": 7.44456780333069,
+        "mean_class1": 7.528960396039604,
+        "pearson_r_target": 0.01224385878510308,
+        "spearman_r_target": 0.012234048434158583,
+        "spearman_p": 0.2134164607015755,
+        "mutual_info": 0.0,
+        "mannwhitney_p": 0.21340167889482808,
+        "ks_stat": 0.017422719670856845,
+        "ks_p": 0.43721010957229023
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "app_usage_frequency",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 901,
+        "mean": 5.524101498308362,
+        "std": 2.590363841088273,
+        "min": 1.0,
+        "q25": 3.3,
+        "median": 5.55,
+        "q75": 7.75,
+        "max": 10.0,
+        "skewness": -0.027631483363378707,
+        "mean_class0": 5.516090404440919,
+        "mean_class1": 5.536603960396039,
+        "pearson_r_target": 0.003863704518424691,
+        "spearman_r_target": 0.004044137264060415,
+        "spearman_p": 0.6808652627919249,
+        "mutual_info": 0.006240498885693446,
+        "mannwhitney_p": 0.6808471038258612,
+        "ks_stat": 0.016456960922103303,
+        "ks_p": 0.5105739135616411
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "debt_to_income_ratio",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 10327,
+        "mean": 0.18107109090866927,
+        "std": 0.12488701828261692,
+        "min": 0.0008114158419368,
+        "q25": 0.0801865974196594,
+        "median": 0.1382629035928721,
+        "q75": 0.2682999512880025,
+        "max": 0.723459899101883,
+        "skewness": 0.8801909419274784,
+        "mean_class0": 0.16378258382333027,
+        "mean_class1": 0.20805228822873417,
+        "pearson_r_target": 0.17294700673788632,
+        "spearman_r_target": 0.21427694080498008,
+        "spearman_p": 9.958850348784762e-108,
+        "mutual_info": 0.0460087116663197,
+        "mannwhitney_p": 2.6957549463334124e-105,
+        "ks_stat": 0.23863486467599976,
+        "ks_p": 1.6991232879253458e-123
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "repayment_delay_days",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 33,
+        "mean": 8.742774287095216,
+        "std": 6.7818490576932,
+        "min": 0.0,
+        "q25": 2.0,
+        "median": 9.0,
+        "q75": 14.0,
+        "max": 33.0,
+        "skewness": 0.3508213862128374,
+        "mean_class0": 7.205392545598731,
+        "mean_class1": 11.142079207920792,
+        "pearson_r_target": 0.2832086108962933,
+        "spearman_r_target": 0.26905831995938234,
+        "spearman_p": 4.883613885710537e-171,
+        "mutual_info": 0.0493399769445535,
+        "mannwhitney_p": 7.220107226663346e-165,
+        "ks_stat": 0.26809050651298283,
+        "ks_p": 3.7508713556070327e-156
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "missed_payments",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 8,
+        "mean": 1.0159497341710972,
+        "std": 0.9967255115357815,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 1.0,
+        "q75": 2.0,
+        "max": 7.0,
+        "skewness": 0.9699732368331678,
+        "mean_class0": 0.7987311657414751,
+        "mean_class1": 1.354950495049505,
+        "pearson_r_target": 0.2722665117879361,
+        "spearman_r_target": 0.24400893625272785,
+        "spearman_p": 4.317057258506162e-140,
+        "mutual_info": 0.05043448612686463,
+        "mannwhitney_p": 5.870708275587989e-136,
+        "ks_stat": 0.19330230604345133,
+        "ks_p": 6.449598931704253e-81
+      },
+      {
+        "dataset": "bnpl",
+        "feature": "risk_score",
+        "dtype": "float64",
+        "missing_count": 0,
+        "unique_count": 876,
+        "mean": 198.5340937651039,
+        "std": 67.54138365409472,
+        "min": 0.0,
+        "q25": 153.6,
+        "median": 202.8,
+        "q75": 250.8,
+        "max": 398.0,
+        "skewness": -0.36792740357797704,
+        "mean_class0": 176.94261697065824,
+        "mean_class1": 232.23069306930694,
+        "pearson_r_target": 0.3993790218134512,
+        "spearman_r_target": 0.38620559474443256,
+        "spearman_p": 0.0,
+        "mutual_info": 0.10768009714316418,
+        "mannwhitney_p": 0.0,
+        "ks_stat": 0.32797127849184604,
+        "ks_p": 5.8463579822980594e-235
+      }
+    ]
+  },
+  "uci": {
+    "rows": 30000,
+    "columns": 24,
+    "sha256": "dfb1570f223efb65c0084027570369bdff6cc291b8238b9adce17ab60da4ca83",
+    "exact_duplicate_rows": 35,
+    "feature_duplicate_rows": 56,
+    "target_counts": {
+      "0": 23364,
+      "1": 6636
+    },
+    "target_rate": 0.2212,
+    "undocumented_codes": {
+      "education_0_5_6_count": 345,
+      "marriage_0_count": 54,
+      "pay_unique_values": {
+        "PAY_0": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "PAY_2": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "PAY_3": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "PAY_4": [
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "PAY_5": [
+          -2,
+          -1,
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "PAY_6": [
+          -2,
+          -1,
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    "cv_lr_auc_mean": 0.7241139898654108,
+    "cv_lr_auc_std": 0.00450217895052341,
+    "categorical_tests": {
+      "SEX": {
+        "chi2": 47.70879689062111,
+        "p": 4.9446789994120435e-12,
+        "class_rates": {
+          "1": {
+            "count": 11888,
+            "default_rate": 0.2416722745625841
+          },
+          "2": {
+            "count": 18112,
+            "default_rate": 0.20776280918727916
+          }
+        }
+      },
+      "EDUCATION": {
+        "chi2": 163.21655786997073,
+        "p": 1.2332626245415777e-32,
+        "class_rates": {
+          "0": {
+            "count": 14,
+            "default_rate": 0.0
+          },
+          "1": {
+            "count": 10585,
+            "default_rate": 0.19234766178554558
+          },
+          "2": {
+            "count": 14030,
+            "default_rate": 0.23734853884533144
+          },
+          "3": {
+            "count": 4917,
+            "default_rate": 0.2515761643278422
+          },
+          "4": {
+            "count": 123,
+            "default_rate": 0.056910569105691054
+          },
+          "5": {
+            "count": 280,
+            "default_rate": 0.06428571428571428
+          },
+          "6": {
+            "count": 51,
+            "default_rate": 0.1568627450980392
+          }
+        }
+      },
+      "MARRIAGE": {
+        "chi2": 35.66239583433609,
+        "p": 8.82586245757738e-08,
+        "class_rates": {
+          "0": {
+            "count": 54,
+            "default_rate": 0.09259259259259259
+          },
+          "1": {
+            "count": 13659,
+            "default_rate": 0.23471703638626545
+          },
+          "2": {
+            "count": 15964,
+            "default_rate": 0.20928338762214985
+          },
+          "3": {
+            "count": 323,
+            "default_rate": 0.26006191950464397
+          }
+        }
+      }
+    },
+    "numeric_stats": [
+      {
+        "dataset": "uci",
+        "feature": "LIMIT_BAL",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 81,
+        "mean": 167484.32266666667,
+        "std": 129747.66156720239,
+        "min": 10000.0,
+        "q25": 50000.0,
+        "median": 140000.0,
+        "q75": 240000.0,
+        "max": 1000000.0,
+        "skewness": 0.9928669605195428,
+        "mean_class0": 178099.72607430234,
+        "mean_class1": 130109.65641952984,
+        "pearson_r_target": -0.15351987639350756,
+        "spearman_r_target": -0.16958627777128973,
+        "spearman_p": 2.2279508625537284e-192,
+        "mutual_info": 0.017148980841337647,
+        "mannwhitney_p": 1.2255485818223303e-189,
+        "ks_stat": 0.18185579706712507,
+        "ks_p": 4.896480960466463e-150
+      },
+      {
+        "dataset": "uci",
+        "feature": "AGE",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 56,
+        "mean": 35.4855,
+        "std": 9.217904068090188,
+        "min": 21.0,
+        "q25": 28.0,
+        "median": 34.0,
+        "q75": 41.0,
+        "max": 79.0,
+        "skewness": 0.7322458687830578,
+        "mean_class0": 35.417265879130284,
+        "mean_class1": 35.72573839662447,
+        "pearson_r_target": 0.013889834301963208,
+        "spearman_r_target": 0.005148863519844661,
+        "spearman_p": 0.37251189686819347,
+        "mutual_info": 0.002222655731738188,
+        "mannwhitney_p": 0.3725035434898616,
+        "ks_stat": 0.034003643261313304,
+        "ks_p": 1.2584243902803561e-05
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_0",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 11,
+        "mean": -0.0167,
+        "std": 1.1238015279973348,
+        "min": -2.0,
+        "q25": -1.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 8.0,
+        "skewness": 0.7319749269085063,
+        "mean_class0": -0.21122239342578325,
+        "mean_class1": 0.6681735985533453,
+        "pearson_r_target": 0.3247937284786222,
+        "spearman_r_target": 0.2922132153119903,
+        "spearman_p": 0.0,
+        "mutual_info": 0.07688033401982075,
+        "mannwhitney_p": 0.0,
+        "ks_stat": 0.3716747268560183,
+        "ks_p": 0.0
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_2",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 11,
+        "mean": -0.13376666666666667,
+        "std": 1.1971859730345533,
+        "min": -2.0,
+        "q25": -1.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 8.0,
+        "skewness": 0.7905650222025083,
+        "mean_class0": -0.3019174798835816,
+        "mean_class1": 0.4582579867389994,
+        "pearson_r_target": 0.2635512016721649,
+        "spearman_r_target": 0.21691875073932657,
+        "spearman_p": 0.0,
+        "mutual_info": 0.04885431649995353,
+        "mannwhitney_p": 6.446010213597527e-309,
+        "ks_stat": 0.28937194298704705,
+        "ks_p": 0.0
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_3",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 11,
+        "mean": -0.1662,
+        "std": 1.1968675684465735,
+        "min": -2.0,
+        "q25": -1.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 8.0,
+        "skewness": 0.8406818269466294,
+        "mean_class0": -0.3162557781201849,
+        "mean_class1": 0.36211573236889694,
+        "pearson_r_target": 0.23525251372491585,
+        "spearman_r_target": 0.19477122842037808,
+        "spearman_p": 2.8241927197890758e-254,
+        "mutual_info": 0.03486549420687246,
+        "mannwhitney_p": 1.7860671914718247e-249,
+        "ks_stat": 0.2457538111367762,
+        "ks_p": 2.3701704563558755e-275
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_4",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 11,
+        "mean": -0.22066666666666668,
+        "std": 1.1691386224023375,
+        "min": -2.0,
+        "q25": -1.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 8.0,
+        "skewness": 0.9996294133044816,
+        "mean_class0": -0.35563259715802087,
+        "mean_class1": 0.25452079566003616,
+        "pearson_r_target": 0.21661363684242432,
+        "spearman_r_target": 0.17368952787447228,
+        "spearman_p": 7.6515987683843475e-202,
+        "mutual_info": 0.03407908178160879,
+        "mannwhitney_p": 7.987643105077173e-199,
+        "ks_stat": 0.21334424949529007,
+        "ks_p": 6.527417191871021e-207
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_5",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 10,
+        "mean": -0.2662,
+        "std": 1.1331874060027483,
+        "min": -2.0,
+        "q25": -1.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 8.0,
+        "skewness": 1.0081970251062176,
+        "mean_class0": -0.3894881013525081,
+        "mean_class1": 0.16787221217600964,
+        "pearson_r_target": 0.20414891387616624,
+        "spearman_r_target": 0.15904328252424124,
+        "spearman_p": 3.731812994386542e-169,
+        "mutual_info": 0.028782125514158485,
+        "mannwhitney_p": 4.8545244680437714e-167,
+        "ks_stat": 0.19203869386233674,
+        "ks_p": 2.1069237773368074e-167
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_6",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 10,
+        "mean": -0.2911,
+        "std": 1.1499876256079027,
+        "min": -2.0,
+        "q25": -1.0,
+        "median": 0.0,
+        "q75": 0.0,
+        "max": 8.0,
+        "skewness": 0.9480293915553584,
+        "mean_class0": -0.4056240369799692,
+        "mean_class1": 0.11211573236889692,
+        "pearson_r_target": 0.18686636165354498,
+        "spearman_r_target": 0.1425232152732447,
+        "spearman_p": 6.741940594265041e-136,
+        "mutual_info": 0.027062923317227705,
+        "mannwhitney_p": 1.5371688747050742e-134,
+        "ks_stat": 0.17993502004443862,
+        "ks_p": 7.183130125849794e-147
+      },
+      {
+        "dataset": "uci",
+        "feature": "BILL_AMT1",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 22723,
+        "mean": 51223.3309,
+        "std": 73635.86057552956,
+        "min": -165580.0,
+        "q25": 3558.75,
+        "median": 22381.5,
+        "q75": 67091.0,
+        "max": 964511.0,
+        "skewness": 2.66386102202326,
+        "mean_class0": 51994.22727272727,
+        "mean_class1": 48509.162296564195,
+        "pearson_r_target": -0.019644197143221534,
+        "spearman_r_target": -0.025326827533909278,
+        "spearman_p": 1.1478959733272891e-05,
+        "mutual_info": 0.009961351528106954,
+        "mannwhitney_p": 1.1510381825298245e-05,
+        "ks_stat": 0.03727469936437966,
+        "ks_p": 1.126489896908892e-06
+      },
+      {
+        "dataset": "uci",
+        "feature": "BILL_AMT2",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 22346,
+        "mean": 49179.07516666667,
+        "std": 71173.76878252835,
+        "min": -69777.0,
+        "q25": 2984.75,
+        "median": 21200.0,
+        "q75": 64006.25,
+        "max": 983931.0,
+        "skewness": 2.7052208534082856,
+        "mean_class0": 49717.43567026194,
+        "mean_class1": 47283.61784207354,
+        "pearson_r_target": -0.014193218088215729,
+        "spearman_r_target": -0.01555375617850131,
+        "spearman_p": 0.007059163093166527,
+        "mutual_info": 0.005755075946549892,
+        "mannwhitney_p": 0.007061205045571094,
+        "ks_stat": 0.030657434057991817,
+        "ks_p": 0.00011815767358199316
+      },
+      {
+        "dataset": "uci",
+        "feature": "BILL_AMT3",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 22026,
+        "mean": 47013.1548,
+        "std": 69349.38742703684,
+        "min": -157264.0,
+        "q25": 2666.25,
+        "median": 20088.5,
+        "q75": 60164.75,
+        "max": 1664089.0,
+        "skewness": 3.0878300462007253,
+        "mean_class0": 47533.36560520459,
+        "mean_class1": 45181.59885473177,
+        "pearson_r_target": -0.014075518043214759,
+        "spearman_r_target": -0.012669908803039634,
+        "spearman_p": 0.02820025871285104,
+        "mutual_info": 0.00729014216829027,
+        "mannwhitney_p": 0.02820270136199851,
+        "ks_stat": 0.028571877477691743,
+        "ks_p": 0.00042437636601370444
+      },
+      {
+        "dataset": "uci",
+        "feature": "BILL_AMT4",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 21548,
+        "mean": 43262.94896666666,
+        "std": 64332.85613391631,
+        "min": -170000.0,
+        "q25": 2326.75,
+        "median": 19052.0,
+        "q75": 54506.0,
+        "max": 891586.0,
+        "skewness": 2.821965290802811,
+        "mean_class0": 43611.16525423729,
+        "mean_class1": 42036.950572634116,
+        "pearson_r_target": -0.010156495880289685,
+        "spearman_r_target": -0.008357064590967862,
+        "spearman_p": 0.14777064858518643,
+        "mutual_info": 0.003735355522797912,
+        "mannwhitney_p": 0.1477678185379431,
+        "ks_stat": 0.02312819245880826,
+        "ks_p": 0.007816196570177805
+      },
+      {
+        "dataset": "uci",
+        "feature": "BILL_AMT5",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 21010,
+        "mean": 40311.40096666667,
+        "std": 60797.15577026487,
+        "min": -81334.0,
+        "q25": 1763.0,
+        "median": 18104.5,
+        "q75": 50190.5,
+        "max": 927171.0,
+        "skewness": 2.876379866702863,
+        "mean_class0": 40530.44534326314,
+        "mean_class1": 39540.19047619047,
+        "pearson_r_target": -0.006760463841014721,
+        "spearman_r_target": -0.00685122651830854,
+        "spearman_p": 0.2353729175873998,
+        "mutual_info": 0.007017468755799783,
+        "mannwhitney_p": 0.23536702261617015,
+        "ks_stat": 0.026669134103161185,
+        "ks_p": 0.0012596936778637615
+      },
+      {
+        "dataset": "uci",
+        "feature": "BILL_AMT6",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 20604,
+        "mean": 38871.7604,
+        "std": 59554.10753674573,
+        "min": -339603.0,
+        "q25": 1256.0,
+        "median": 17071.0,
+        "q75": 49198.25,
+        "max": 961664.0,
+        "skewness": 2.8466445756603678,
+        "mean_class0": 39042.268703989044,
+        "mean_class1": 38271.43550331525,
+        "pearson_r_target": -0.005372314914815519,
+        "spearman_r_target": -7.612488787045955e-05,
+        "spearman_p": 0.9894804617618835,
+        "mutual_info": 0.00489694631931803,
+        "mannwhitney_p": 0.9894808402783662,
+        "ks_stat": 0.029251893068670598,
+        "ks_p": 0.00028248087960788365
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_AMT1",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 7943,
+        "mean": 5663.5805,
+        "std": 16563.280354025766,
+        "min": 0.0,
+        "q25": 1000.0,
+        "median": 2100.0,
+        "q75": 5006.0,
+        "max": 873552.0,
+        "skewness": 14.66836433284317,
+        "mean_class0": 6307.337356617018,
+        "mean_class1": 3397.0441531042798,
+        "pearson_r_target": -0.07292948777785142,
+        "spearman_r_target": -0.16049312738844118,
+        "spearman_p": 2.9590436178719114e-172,
+        "mutual_info": 0.020909046792961572,
+        "mannwhitney_p": 4.616659199185983e-170,
+        "ks_stat": 0.1515836484190915,
+        "ks_p": 3.8430403305381954e-104
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_AMT2",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 7899,
+        "mean": 5921.1635,
+        "std": 23040.870402057237,
+        "min": 0.0,
+        "q25": 833.0,
+        "median": 2009.0,
+        "q75": 5000.0,
+        "max": 1684259.0,
+        "skewness": 30.453817450169435,
+        "mean_class0": 6640.465074473549,
+        "mean_class1": 3388.6496383363474,
+        "pearson_r_target": -0.05857870658290095,
+        "spearman_r_target": -0.1509773960410106,
+        "spearman_p": 1.925688536881706e-152,
+        "mutual_info": 0.01737312580363093,
+        "mannwhitney_p": 9.954975969253176e-151,
+        "ks_stat": 0.14554067353895717,
+        "ks_p": 5.326656649557444e-96
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_AMT3",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 7518,
+        "mean": 5225.6815,
+        "std": 17606.961469803104,
+        "min": 0.0,
+        "q25": 390.0,
+        "median": 1800.0,
+        "q75": 4505.0,
+        "max": 896040.0,
+        "skewness": 17.216635435129252,
+        "mean_class0": 5753.496832734121,
+        "mean_class1": 3367.351567209162,
+        "pearson_r_target": -0.05625035099033117,
+        "spearman_r_target": -0.13938802702711522,
+        "spearman_p": 5.15806392505917e-130,
+        "mutual_info": 0.019152458745628875,
+        "mannwhitney_p": 8.992708492430755e-129,
+        "ks_stat": 0.13579298362606673,
+        "ks_p": 1.4092585423513537e-83
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_AMT4",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 6937,
+        "mean": 4826.076866666666,
+        "std": 15666.159744032007,
+        "min": 0.0,
+        "q25": 296.0,
+        "median": 1500.0,
+        "q75": 4013.25,
+        "max": 621000.0,
+        "skewness": 12.904984823542545,
+        "mean_class0": 5300.529318609827,
+        "mean_class1": 3155.6267329716698,
+        "pearson_r_target": -0.056827400892887715,
+        "spearman_r_target": -0.12797859795409017,
+        "spearman_p": 9.607534049533908e-110,
+        "mutual_info": 0.013900015472174232,
+        "mannwhitney_p": 7.284694665069205e-109,
+        "ks_stat": 0.13327593524976056,
+        "ks_p": 1.6388705254577203e-80
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_AMT5",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 6897,
+        "mean": 4799.387633333334,
+        "std": 15278.30567914479,
+        "min": 0.0,
+        "q25": 252.5,
+        "median": 1500.0,
+        "q75": 4031.5,
+        "max": 426529.0,
+        "skewness": 11.12741705217382,
+        "mean_class0": 5248.22029618216,
+        "mean_class1": 3219.1395418927063,
+        "pearson_r_target": -0.05512351562108847,
+        "spearman_r_target": -0.11658708671179431,
+        "spearman_p": 2.7977081278507313e-91,
+        "mutual_info": 0.010626686858688394,
+        "mannwhitney_p": 1.1248698832662905e-90,
+        "ks_stat": 0.12071847911796418,
+        "ks_p": 4.357064370274335e-66
+      },
+      {
+        "dataset": "uci",
+        "feature": "PAY_AMT6",
+        "dtype": "int64",
+        "missing_count": 0,
+        "unique_count": 6939,
+        "mean": 5215.502566666667,
+        "std": 17777.4657754353,
+        "min": 0.0,
+        "q25": 117.75,
+        "median": 1500.0,
+        "q75": 4000.0,
+        "max": 528666.0,
+        "skewness": 10.64072732504432,
+        "mean_class0": 5719.371768532786,
+        "mean_class1": 3441.4820675105484,
+        "pearson_r_target": -0.053183340326128134,
+        "spearman_r_target": -0.12144363905532163,
+        "spearman_p": 6.17586356535615e-99,
+        "mutual_info": 0.011301252962869324,
+        "mannwhitney_p": 3.1841165363473415e-98,
+        "ks_stat": 0.12588608678503554,
+        "ks_p": 7.55726526694678e-72
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+# Phase 1 Configuration: BNPL Federated vs Centralized Research
+dataset:
+  raw_path: "Buy_Now_Pay_Later_BNPL_CreditRisk_Dataset.xlsx"
+  expected_sha256: "e846fadf82549e17b27ec34e4fc26334abb665732b819a228ed01cb82ea0ee3a"
+  target_column: "default_flag"
+  date_column: "transaction_date"
+  customer_id_column: "user_id"
+  transaction_id_column: null
+
+evaluation:
+  random_seed: 42
+  splits:
+    test_ratio: 0.20
+    val_ratio: 0.16
+    train_ratio: 0.64
+    temporal_sort: true
+
+feature_policy:
+  # Strict early-prediction allowlist: available at transaction / origination time
+  strict_allowlist:
+    - "age"
+    - "employment_type"
+    - "monthly_income"
+    - "credit_score"
+    - "purchase_amount"
+    - "product_category"
+    - "bnpl_installments"
+    - "app_usage_frequency"
+    - "location"
+    - "debt_to_income_ratio"
+
+  # Outcome-adjacent and synthetic risk formulas (excluded from strict early-prediction)
+  provisional_features:
+    - "repayment_delay_days"   # Post-origination outcome (leakage risk: HIGH)
+    - "missed_payments"        # Post-origination outcome (leakage risk: HIGH)
+    - "risk_score"            # Linear combination of delay, missed payments & credit score (leakage risk: HIGH)
+    - "customer_segment"      # Segment derived directly from risk score and credit score (leakage risk: HIGH)
+
+  # Non-feature columns
+  excluded_columns:
+    - "user_id"               # Arbitrary customer identifier
+    - "default_flag"          # Target variable
+    - "transaction_date"      # Temporal indexing column
+
+preprocessing:
+  numeric_imputation: "median"
+  categorical_imputation: "most_frequent"
+  scaling: "standard"
+  handle_unknown_categorical: "ignore"
+
+paths:
+  reports_dir: "research_pipeline/reports"
+  splits_dir: "research_pipeline/data/splits"
+  processed_dir: "research_pipeline/data/processed"

@@ -1,0 +1,84 @@
+\section{Dataset Description}
+We employ two strictly separated datasets—one primary synthetic BNPL dataset and one secondary historical credit-card default benchmark—summarized in Table~\ref{tab:dataset_summary}. Records across datasets are never merged, and UCI results are reported strictly as cross-domain credit-card benchmarks rather than BNPL outcomes.
+
+\input{../tables/tab01_dataset_summary}
+
+\subsection{Dataset A: BNPL Credit Risk Dataset (Primary)}
+The primary workbook (\texttt{Buy\_Now\_Pay\_Later\_BNPL\_CreditRisk\_Dataset.xlsx}; SHA-256 \texttt{e846fadf...ee3a}) originates from the public Kaggle release \textit{Buy Now and Pay Later Fintech ML Dataset} \citep{gade_bnpl_kaggle}. It comprises $10,345$ observations across $17$ columns, zero missing values, zero duplicate rows, and $10,345$ unique \texttt{user\_id} values ($1{:}1$ borrower-to-transaction mapping). The binary target \texttt{default\_flag} contains $6,305$ non-defaults ($60.95\%$) and $4,040$ defaults ($39.05\%$). Observations span six countries (\texttt{Australia}, \texttt{Canada}, \texttt{Germany}, \texttt{India}, \texttt{UK}, \texttt{USA}), each contributing $1,664$ to $1,760$ records (Figure~\ref{fig:bnpl_target}).
+
+Empirical inspection establishes that Dataset A is \textbf{100\% synthetic}: (i) categorical features exhibit near-uniform artificial balance (\texttt{employment\_type} $\approx 25\%$, \texttt{product\_category} $\approx 20\%$, \texttt{location} $\approx 16.7\%$, \texttt{bnpl\_installments} $\approx 25\%$); (ii) \texttt{purchase\_amount} is right-censored at exactly $5000.0$ in $6,053$ records ($58.51\%$), while \texttt{credit\_score} is floored at $300$ in $1,373$ records ($13.27\%$); (iii) \texttt{transaction\_date} covers two disjoint 6-month intervals (January--June 2023 and July--December 2024) separated by an exact 12-month void containing zero records; and (iv) the $39.05\%$ default prevalence substantially exceeds typical real-world prime BNPL portfolios \citep{cfpb2022bnpl}.
+
+\subsection{Dataset B: UCI Default of Credit Card Clients (Secondary)}
+The secondary dataset was acquired directly from the official UCI Machine Learning Repository (Dataset ID 350, DOI \texttt{10.24432/C55S3H}, CC BY 4.0) \citep{yeh2009uci,yeh2009comparisons}. It contains $30,000$ historical Taiwan credit-card client records from 2005 across $23$ explanatory features and one binary next-month default target (\texttt{default\_payment\_next\_month}), with $23,364$ non-defaults ($77.88\%$) and $6,636$ defaults ($22.12\%$) and zero missing values (Figure~\ref{fig:uci_target}). All $23$ predictors—credit limit (\texttt{LIMIT\_BAL}), demographics (\texttt{SEX}, \texttt{EDUCATION}, \texttt{MARRIAGE}, \texttt{AGE}), and April--September 2005 repayment statuses (\texttt{PAY\_0}, \texttt{PAY\_2}--\texttt{PAY\_6}), bill statements (\texttt{BILL\_AMT1}--\texttt{BILL\_AMT6}), and payment amounts (\texttt{PAY\_AMT1}--\texttt{PAY\_AMT6})—precede the October 2005 default target. Undocumented category codes in \texttt{EDUCATION} ($0, 5, 6$; $345$ rows, $1.15\%$) and \texttt{MARRIAGE} ($0$; $54$ rows, $0.18\%$) are preserved via one-hot encoding.
+
+\subsection{Systematic Additional Dataset Discovery}
+Searches across Kaggle, UCI, OpenML, CFPB reports, Zenodo, Mendeley Data, and Harvard Dataverse confirmed that publicly available BNPL datasets outside Kaggle consist of small behavioral or adoption surveys lacking verified loan-level default outcomes, while real-world transactional BNPL underwriting logs (e.g., Affirm, Klarna, Afterpay, CFPB supervisory data) remain proprietary. We therefore retained the two-dataset comparative design and treat synthetic provenance as an explicit limitation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figures/fig01_bnpl_target_distribution.pdf}
+    \caption{BNPL target class balance ($N = 10,345$) and default rates across the six country groups ($\chi^2 = 2.1343, p = 0.8303$).}
+    \label{fig:bnpl_target}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figures/fig02_uci_target_distribution.pdf}
+    \caption{UCI credit-card target class balance ($N = 30,000$) and default rate stratification by September 2005 repayment status (\texttt{PAY\_0}).}
+    \label{fig:uci_target}
+\end{figure}
+
+\section{Data Quality and Feature Leakage Audit}
+Before training any model, we audited every variable in both datasets against the intended prediction point (Table~\ref{tab:bnpl_leakage_audit}, Figures~\ref{fig:feat_dist}--\ref{fig:corr_heat}).
+
+\input{../tables/tab02_bnpl_leakage_audit}
+
+\subsection{Mathematical Proof of Synthetic Contamination in BNPL}
+Our audit uncovered three critical leakage mechanisms in the BNPL dataset:
+\begin{enumerate}
+    \item \textbf{Post-origination servicing columns:} \texttt{repayment\_delay\_days} ($r = +0.2832$) and \texttt{missed\_payments} ($r = +0.2723$) record repayment delinquency. Because every row has a unique \texttt{user\_id}, prior-loan history cannot be distinguished from target-loan servicing outcomes; both are strictly excluded.
+    \item \textbf{Deterministic contamination of \texttt{risk\_score}:} Ordinary least squares regression of \texttt{risk\_score} on \texttt{credit\_score}, \texttt{repayment\_delay\_days}, and \texttt{missed\_payments} recovers an exact identity:
+    \begin{equation}
+    \begin{aligned}
+    \text{risk\_score} &= 340.0 - 0.4 \cdot \text{credit\_score} \\
+    &\quad + 2.0 \cdot \text{repayment\_delay\_days} + 20.0 \cdot \text{missed\_payments},
+    \end{aligned}
+    \end{equation}
+    with $R^2 = 1.000000$ and maximum absolute residual $1.606 \times 10^{-12}$. Because \texttt{risk\_score} embeds post-origination delinquency, it is strictly excluded.
+    \item \textbf{Derived contamination of \texttt{customer\_segment}:} A depth-4 decision tree trained on \texttt{credit\_score}, \texttt{risk\_score}, \texttt{repayment\_delay\_days}, and \texttt{missed\_payments} reconstructs \texttt{customer\_segment} with $100.00\%$ accuracy, with all fitted splits relying solely on \texttt{credit\_score} and \texttt{risk\_score} (branching on \texttt{risk\_score} $\le 259.0$ when \texttt{credit\_score} $\le 300.5$). Thus \texttt{customer\_segment} inherits post-origination leakage and is strictly excluded.
+\end{enumerate}
+
+Conversely, \texttt{debt\_to\_income\_ratio} equals $\text{purchase\_amount} / \text{monthly\_income}$ ($r = 1.0000$, max error $9.975 \times 10^{-17}$); since both inputs are observable at checkout, it is retained as leak-free while noting its collinearity. Excluding \texttt{user\_id}, \texttt{transaction\_date}, and the four leaky attributes leaves $10$ audited checkout-time features ($22$ dimensions after one-hot encoding). Five-fold cross-validated Logistic Regression ROC-AUC drops from $0.7523 \pm 0.0057$ (with leaky columns) to $0.6999 \pm 0.0058$ (audited features only), confirming that leakage exclusion prevents an optimistic $+0.0524$ AUC inflation. Furthermore, even with all columns, a depth-5 decision tree reaches only $0.7651$ ROC-AUC, indicating probabilistic/stochastic target generation whose exact formula remains undocumented.
+
+\subsection{UCI Temporal Validity and Demographic Fairness Audit}
+All $23$ UCI predictors temporally precede the October 2005 target and are legitimately retained ($33$ dimensions after one-hot encoding \texttt{SEX}, \texttt{EDUCATION}, \texttt{MARRIAGE}). However, chi-square tests confirm statistically significant default-rate disparities across \texttt{SEX} ($\chi^2 = 47.71, p = 4.94 \times 10^{-12}$), \texttt{EDUCATION} ($\chi^2 = 163.22, p = 1.23 \times 10^{-32}$), and \texttt{MARRIAGE} ($\chi^2 = 35.66, p = 8.83 \times 10^{-8}$). Retaining protected demographic attributes follows published UCI baselines for comparability, but production credit underwriting under frameworks such as ECOA or GDPR must exclude or audit protected attributes for disparate impact.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{../figures/fig03a_bnpl_feature_distributions.pdf}
+        \caption{BNPL audited numeric distributions}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{../figures/fig03b_uci_feature_distributions.pdf}
+        \caption{UCI key feature distributions}
+    \end{subfigure}
+    \caption{Class-conditional feature distributions across non-default and default cohorts.}
+    \label{fig:feat_dist}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{../figures/fig04a_bnpl_correlation_heatmap.pdf}
+        \caption{BNPL correlations (dashed line marks excluded leaky block)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.48\textwidth}
+        \includegraphics[width=\textwidth]{../figures/fig04b_uci_correlation_heatmap.pdf}
+        \caption{UCI key numeric correlations}
+    \end{subfigure}
+    \caption{Numeric feature correlation matrices for BNPL and UCI datasets.}
+    \label{fig:corr_heat}
+\end{figure}

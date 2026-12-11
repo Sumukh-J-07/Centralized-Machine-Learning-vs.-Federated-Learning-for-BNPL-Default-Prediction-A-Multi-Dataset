@@ -1,0 +1,48 @@
+\section{Introduction}
+Buy Now, Pay Later (BNPL) financing has grown rapidly as a point-of-sale installment credit product embedded across e-commerce and retail checkouts \citep{cfpb2022bnpl,berg2025bnpl}. Unlike traditional revolving credit cards that rely on lengthy underwriting workflows, BNPL lenders evaluate borrower default risk in real time using sparse checkout-time attributes, basic demographic signals, and bureau scores \citep{cfpb2023bnpl,guttman2023bnpl}. Concurrently, stringent financial data-protection regulations, cross-border data-localization mandates, and competitive silos limit the ability of lenders and partner institutions to pool raw borrower records into centralized data warehouses \citep{yang2019federated,long2020openbanking}.
+
+Federated learning (FL) offers an architectural alternative by enabling decentralized entities (such as regional BNPL subsidiaries or collaborating financial institutions) to train shared predictive models via iterative parameter exchange without transmitting raw customer records \citep{mcmahan2017fedavg,kairouz2021advances}. However, decentralized training introduces optimization challenges—most notably client drift under non-independent and identically distributed (non-IID) label skew, sensitivity to the number of participating clients, and communication overhead—which may erode predictive accuracy relative to centralized machine learning \citep{zhao2018noniid,hsu2019dirichlet,karimireddy2020scaffold}.
+
+This study presents a rigorous, leakage-audited, multi-dataset comparative investigation of centralized machine learning versus Federated Averaging (FedAvg) for consumer default prediction. Rather than assuming federated superiority, we evaluate whether centralized models achieve higher predictive performance, how non-IID label skew ($\text{Dirichlet }\alpha=0.3$) and client count ($K \in \{3, 5, 10\}$) impact federated convergence and default recall, what communication payload FL incurs, and whether observed patterns generalize from a synthetic BNPL dataset ($N = 10,345$) to an independent historical credit-card default benchmark ($N = 30,000$) \citep{yeh2009comparisons,yeh2009uci}.
+
+\section{Background}
+\subsection{Buy Now, Pay Later Credit Underwriting}
+BNPL products typically split a retail purchase into fixed short-term installments (e.g., 3 to 12 installments) with minimal friction at checkout \citep{cfpb2022bnpl}. From a credit-risk modeling perspective, predictions must be generated strictly at origination time using variables observable prior to loan servicing. Post-origination repayment outcomes—such as observed missed payments or delinquency days—are unavailable at checkout and constitute severe target leakage if included in application-time models.
+
+\subsection{Centralized Credit Risk Modeling}
+Tabular credit scoring has historically relied on regularized Logistic Regression for regulatory interpretability alongside tree ensembles such as Random Forests \citep{breiman2001rf} and gradient-boosted decision trees such as XGBoost \citep{chen2016xgboost}. Large-scale empirical benchmarks demonstrate that gradient boosting and ensemble methods frequently achieve strong discriminatory power on tabular credit datasets \citep{lessmann2015benchmarking}, while Multilayer Perceptrons (MLPs) provide differentiable architectures directly compatible with gradient-based federated optimization.
+
+\subsection{Federated Averaging (FedAvg)}
+In horizontal federated learning, $K$ clients hold local datasets $\mathcal{D}_k$ of size $n_k$ over a shared feature space, with $N = \sum_{k=1}^K n_k$ \citep{yang2019federated}. Under FedAvg \citep{mcmahan2017fedavg}, at communication round $r$, a central coordinator broadcasts global parameters $\theta^{(r)}$ to participating clients. Each client $k$ executes $E$ local epochs of stochastic gradient descent (SGD) on $\mathcal{D}_k$ to obtain $\theta_k^{(r)}$, and the coordinator aggregates updates via sample-size-weighted averaging:
+\begin{equation}
+\theta^{(r+1)} = \sum_{k=1}^{K} \frac{n_k}{N} \theta_k^{(r)}.
+\label{eq:fedavg}
+\end{equation}
+While FedAvg preserves raw data locality, vanilla parameter exchange does not confer formal differential privacy or cryptographic security; gradient and weight updates remain susceptible to reconstruction and inference attacks without additional safeguards \citep{zhu2019dlg,kairouz2021advances}.
+
+\section{Literature Review}
+\subsection{BNPL and Consumer Credit Default Research}
+Empirical economic studies highlight distinct behavioral risks in BNPL usage. \citet{dimaggio2022bnpl} analyzed consumer transaction panels and documented that BNPL access increases short-term spending among liquidity-constrained borrowers. \citet{guttman2023bnpl} showed that vulnerable consumers frequently finance BNPL installments onto high-interest credit cards, compounding downstream default risk, while \citet{berg2025bnpl} modeled merchant-level BNPL pricing and borrower risk sorting. Official regulatory analyses by the \citet{cfpb2022bnpl,cfpb2023bnpl} further underscore elevated delinquency rates among heavy BNPL users, though raw borrower-level provider logs remain proprietary.
+
+In broader credit scoring, \citet{yeh2009comparisons} introduced the Taiwan credit-card default benchmark comparing six data-mining classifiers, establishing artificial neural networks and tree-based models as strong baselines for probability-of-default estimation. \citet{lessmann2015benchmarking} synthesized 41 classification algorithms across multiple credit datasets, confirming the competitiveness of tree ensembles and calibrated probabilistic evaluation (e.g., Brier score \citep{brier1950} and AUC).
+
+\subsection{Federated Learning in Financial Services and Non-IID Data}
+\citet{yang2019federated} formalized horizontal, vertical, and transfer federated learning architectures, noting banking and credit risk as primary motivating domains. \citet{long2020openbanking} examined federated learning in open-banking ecosystems where cross-institutional data sharing is constrained by privacy regulation. Subsequent peer-reviewed studies in financial risk modeling explored vertical multi-party decentralized credit scoring with homomorphic encryption \citep{he2023credit}, horizontal federated knowledge transfer across heterogeneous credit institutions \citep{wang2024federated}, deep federated credit-card fraud detection \citep{reddy2024fraud}, and systematic reviews of FL in credit risk management \citep{oualid2023review}.
+
+Methodological FL literature demonstrates that statistical heterogeneity (non-IID client distributions) induces local objective drift, slowing convergence and degrading accuracy \citep{zhao2018noniid,li2020fedprox,karimireddy2020scaffold}. \citet{hsu2019dirichlet} introduced Dirichlet label-skew partitioning ($\text{Dir}(\alpha)$) as a controllable benchmark for quantifying non-IID degradation. However, few studies pair rigorous checkout-time leakage auditing with matched centralized-versus-federated comparisons, multi-seed non-parametric testing \citep{wilcoxon1945,holm1979,demsar2006}, and cross-domain validation across both BNPL and traditional credit-card default datasets.
+
+\section{Research Gap}
+Existing public demonstrations on synthetic BNPL datasets frequently suffer from unexamined post-origination target leakage (such as including delinquency counts or synthetic risk scores derived from post-origination variables), lack multi-seed statistical hypothesis testing, or omit cross-domain validation on established non-synthetic credit benchmarks. Conversely, federated learning benchmarks rarely evaluate tabular credit-default sensitivity jointly across IID, Dirichlet label-skew, and natural geographic client partitions with identical centralized architectures and formal payload accounting.
+
+\section{Research Questions and Contributions}
+This study investigates one primary research question—\textit{How does federated learning compare with centralized machine learning in predicting BNPL defaults, particularly under different client distributions and varying numbers of participating clients?}—decomposed into six secondary research questions:
+\begin{itemize}
+    \item \textbf{RQ1:} How does predictive performance differ between centralized and federated learning?
+    \item \textbf{RQ2:} How does non-IID data distribution affect federated model performance?
+    \item \textbf{RQ3:} How does increasing the number of federated clients affect convergence and predictive performance?
+    \item \textbf{RQ4:} What communication overhead is introduced by federated training?
+    \item \textbf{RQ5:} Does federated learning provide a meaningful trade-off between predictive performance and decentralized data processing?
+    \item \textbf{RQ6:} Do the observed centralized-versus-federated trends also appear in a separate historical credit-default dataset?
+\end{itemize}
+
+Our principal contributions are: (1) a mathematical and temporal feature-leakage audit of a public synthetic BNPL dataset exposing deterministic post-origination contamination; (2) a pre-registered, 10-seed, 360-run empirical benchmark comparing five centralized models against FedAvg Logistic Regression and FedAvg MLP across IID, Dirichlet ($\alpha=0.3$), and geographic client partitions; (3) paired Wilcoxon signed-rank and Holm--Bonferroni statistical comparisons across 10 seeds; and (4) an independent cross-domain validation on the 30,000-record UCI Default of Credit Card Clients dataset.

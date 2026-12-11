@@ -1,0 +1,182 @@
+{
+  "data/raw/Buy_Now_Pay_Later_BNPL_CreditRisk_Dataset.xlsx": {
+    "sha256": "e846fadf82549e17b27ec34e4fc26334abb665732b819a228ed01cb82ea0ee3a",
+    "bytes": 1144244
+  },
+  "data/raw/uci_default_credit_card_clients.csv": {
+    "sha256": "dfb1570f223efb65c0084027570369bdff6cc291b8238b9adce17ab60da4ca83",
+    "bytes": 2698311
+  },
+  "data/raw/uci_default_credit_card_clients_raw.csv": {
+    "sha256": "dfb1570f223efb65c0084027570369bdff6cc291b8238b9adce17ab60da4ca83",
+    "bytes": 2698311
+  },
+  "data/raw/uci_metadata.json": {
+    "sha256": "87918731176550fa7ba59a0474e3dca9eb819c2f67b79e23289dc8420bdc4419",
+    "bytes": 1319
+  },
+  "data/processed/bnpl_audited.csv": {
+    "sha256": "1bf936f8972e18a27583cb34281faee379293a98a7f36448156060d85a90995a",
+    "bytes": 944917
+  },
+  "data/processed/uci_audited.csv": {
+    "sha256": "2cf66928caae1d40cf4ad92a75ff615fd3bdef50712f6a5d1e182aca23df1c21",
+    "bytes": 2698311
+  },
+  "data/metadata/audit_summary.json": {
+    "sha256": "2400d1d75cde27a2ffcaf02cb71c72ccf6b885f9ce30c8a321f0f715dd58a151",
+    "bytes": 34243
+  },
+  "data/metadata/dataset_statistics.csv": {
+    "sha256": "066adefd0346740a5b9a6c50c7f1ed6711981c99ab81943177d5b874e2fd1d45",
+    "bytes": 9046
+  },
+  "data/metadata/feature_dictionary.csv": {
+    "sha256": "b10a65aeaf63267152f21c311a0f73f1dccb23a005e77a3d050a758bc0642e93",
+    "bytes": 5767
+  },
+  "experiments/configurations/experiment_config.json": {
+    "sha256": "ba98b2dcd4c4381e6ad82a7e0523325ee8fb15ec7196604fbb1c6ce5862eee59",
+    "bytes": 2885
+  },
+  "experiments/results/aggregated_summary.csv": {
+    "sha256": "ae41783ffde3bc78bebd4d327e1e0e414cb91f4be86ddfcc655c04132161fe89",
+    "bytes": 98326
+  },
+  "experiments/results/all_experiment_results.csv": {
+    "sha256": "de6759d18648e600b4ddea601db2db33e6293707d3de5b746732663d0c9131fc",
+    "bytes": 228183
+  },
+  "experiments/results/centralized_results.csv": {
+    "sha256": "480c5dfe9974e335fd34d37fc178b488a0bf648e11aae7749bfdf08b001bbd42",
+    "bytes": 62658
+  },
+  "experiments/results/client_metrics.csv": {
+    "sha256": "42360d75fa283e6fe25d764318a8db96423a795adf0f948535da32a562f65a40",
+    "bytes": 1034631
+  },
+  "experiments/results/client_partitions_summary.csv": {
+    "sha256": "dcfadc6ae33df281edf9ca20ed618dd7289fdbabfda2b2d6df0c4c39fcfeb91a",
+    "bytes": 107621
+  },
+  "experiments/results/communication_metrics.csv": {
+    "sha256": "a8ec305b0b017c6576d7396e92024909ef9b750fb5c8371fd6f4f625102dead6",
+    "bytes": 59518
+  },
+  "experiments/results/experiment_registry.csv": {
+    "sha256": "497e2f503a78125bde0861fb606599ff3e9f3be507af878c369caef6a4ff72df",
+    "bytes": 35476
+  },
+  "experiments/results/federated_results.csv": {
+    "sha256": "958b3a8d96a0160035908455c895426643df54a1e3206a231a6bcbc33103148d",
+    "bytes": 165985
+  },
+  "experiments/results/friedman_tests.csv": {
+    "sha256": "e634a8dd2ce3259bb8ed3235e98e4e4a3b6a289f26be215b6e04d14d08340844",
+    "bytes": 6006
+  },
+  "experiments/results/random_seeds.csv": {
+    "sha256": "321e56793e59a12ee43eccc6bc4206b7dc59a5c6973c99af654cfe2333669c94",
+    "bytes": 75
+  },
+  "experiments/results/round_history.csv": {
+    "sha256": "985f5ea042475fbce3f4afbf09b9966a1c48434bd8e8514755657bc3ba713258",
+    "bytes": 2287439
+  },
+  "experiments/results/statistical_tests.csv": {
+    "sha256": "921b71d6f9d2f9be39d1e0f6191d939536be4c25b6e8cec8fc45c961d8a0666c",
+    "bytes": 159577
+  },
+  "tables/tab01_dataset_summary.csv": {
+    "sha256": "e40fb10efbc482f2c9d165801da12564af97c563cd6faff800d85902904197a9",
+    "bytes": 253
+  },
+  "tables/tab01_dataset_summary.tex": {
+    "sha256": "cddc3068704ee6eb56e8f599801c5ac2d27afdeeb2dbf405aac54cdaf35f68bc",
+    "bytes": 553
+  },
+  "tables/tab02_bnpl_leakage_audit.csv": {
+    "sha256": "f0ad0cee531066595ec32b6773de78a2853259614aff1982bfe3f16b51eec8d1",
+    "bytes": 848
+  },
+  "tables/tab02_bnpl_leakage_audit.tex": {
+    "sha256": "73c30c207a5062eb397605af53d2bd1899d78f31aa8948334cd58ba480427e38",
+    "bytes": 1323
+  },
+  "tables/tab03_client_partition_heterogeneity.csv": {
+    "sha256": "b7301853c6ebc6c16690cbf89f71b6db1276e68a3a9d6a4d7c24d4374a67d95c",
+    "bytes": 905
+  },
+  "tables/tab03_client_partition_heterogeneity.tex": {
+    "sha256": "f19972fb7f8fd811336a352d379c3bc0a2503d361b0555ee18d8d41756409866",
+    "bytes": 1552
+  },
+  "tables/tab04_bnpl_centralized_results.csv": {
+    "sha256": "a632e68403029f5961124408b00218bafa9fe734f6de0b6acc97161c18dcf44b",
+    "bytes": 971
+  },
+  "tables/tab04_bnpl_centralized_results.tex": {
+    "sha256": "d267b1198b59383164e53ec7b908278bd9c14c3bf73b2afe0ee2ab820145989b",
+    "bytes": 1530
+  },
+  "tables/tab05_bnpl_federated_results.csv": {
+    "sha256": "afe074f9f35405cb7a00956e3e30405382d9a366a26221bc54fa1fd4f3ae66f7",
+    "bytes": 2808
+  },
+  "tables/tab05_bnpl_federated_results.tex": {
+    "sha256": "422a5f0ff054cee4971a24d24fff784053e645811f43f14441e79306b0e2de4f",
+    "bytes": 3895
+  },
+  "tables/tab06_uci_centralized_results.csv": {
+    "sha256": "923aa3bd4b4cbfe5e6f5a699de8f6146366c3513dfb1c57ee07c5bcb127c94f5",
+    "bytes": 971
+  },
+  "tables/tab06_uci_centralized_results.tex": {
+    "sha256": "0045189bff5ae7b25b62b081c1024f4c2b6c1c16128f9a1e459577b2d95cdd19",
+    "bytes": 1540
+  },
+  "tables/tab07_uci_federated_results.csv": {
+    "sha256": "0fea15aa734a57dce59d73273e6a54ee6ee6c8b7fe9aeeeaf626ad9f30bd1310",
+    "bytes": 2429
+  },
+  "tables/tab07_uci_federated_results.tex": {
+    "sha256": "ed099d353776849f092fbac6c91e961b749b0d089b7afd874509e89401c33170",
+    "bytes": 3416
+  },
+  "tables/tab08_statistical_tests.csv": {
+    "sha256": "62794ba081df129034215fef7c025bc66fdb1ebc75fa605259476b1bc02a803c",
+    "bytes": 9755
+  },
+  "tables/tab08_statistical_tests.tex": {
+    "sha256": "594f72f02de3f926faa989e4543c513eb8263285cad6520fb00675c6be32387c",
+    "bytes": 12443
+  },
+  "tables/tab09_communication_overhead.csv": {
+    "sha256": "0f5e2f0d996b8c0127df100cd24e065a3abe2566646b0da29ceb9a6c461bd23e",
+    "bytes": 1986
+  },
+  "tables/tab09_communication_overhead.tex": {
+    "sha256": "dbf67ab92667cf17ac6c97eba6947fa2f8083c9a76990e0f32dc56881681a7c9",
+    "bytes": 3110
+  },
+  "tables/tab10_cross_domain_synthesis.csv": {
+    "sha256": "1c057b4c95c1f7a0d061f40577dc9b7c239283c76978afe1c70fed9e1eeaf869",
+    "bytes": 210
+  },
+  "tables/tab10_cross_domain_synthesis.tex": {
+    "sha256": "441f7dc8df8ebf84657c1284b4d0d870f1f1a450fe2167c52579a899bc05cc48",
+    "bytes": 553
+  },
+  "tables/tab11_threshold_comparison.csv": {
+    "sha256": "dcbd910baaa9f356cb613370093fd9f127e72d8ae930984029cef3cee50b95b1",
+    "bytes": 1354
+  },
+  "tables/tab11_threshold_comparison.tex": {
+    "sha256": "de35f609e716df35d75e89c0fae52880e8548968ef4282724e1aa424cc48347c",
+    "bytes": 2037
+  },
+  "manuscript/main.pdf": {
+    "sha256": "a1c05b148a00ab971e852244da1719b610cafbe486e7a1a0ecefa90ceb5bb829",
+    "bytes": 1010630
+  }
+}

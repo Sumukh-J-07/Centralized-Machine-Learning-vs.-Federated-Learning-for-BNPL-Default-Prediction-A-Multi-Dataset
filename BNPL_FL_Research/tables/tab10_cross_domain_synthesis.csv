@@ -1,0 +1,3 @@
+Dataset,Cent. MLP AUC,FedAvg IID K=5 AUC,FedAvg Non-IID K=5 AUC,Delta (Non-IID - Cent),Cent. Recall,Non-IID Recall
+BNPL,0.7004,0.6925,0.6900,-0.0104,0.4244,0.3789
+UCI,0.7779,0.7745,0.7504,-0.0274,0.3711,0.2270

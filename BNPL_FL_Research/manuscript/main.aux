@@ -1,0 +1,201 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{cfpb2022bnpl,berg2025bnpl}
+\citation{cfpb2023bnpl,guttman2023bnpl}
+\citation{yang2019federated,long2020openbanking}
+\citation{mcmahan2017fedavg,kairouz2021advances}
+\citation{zhao2018noniid,hsu2019dirichlet,karimireddy2020scaffold}
+\citation{yeh2009comparisons,yeh2009uci}
+\citation{cfpb2022bnpl}
+\citation{breiman2001rf}
+\citation{chen2016xgboost}
+\citation{lessmann2015benchmarking}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Buy Now, Pay Later Credit Underwriting}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Centralized Credit Risk Modeling}{2}{subsection.2.2}\protected@file@percent }
+\citation{yang2019federated}
+\citation{mcmahan2017fedavg}
+\citation{zhu2019dlg,kairouz2021advances}
+\citation{dimaggio2022bnpl}
+\citation{guttman2023bnpl}
+\citation{berg2025bnpl}
+\citation{cfpb2022bnpl,cfpb2023bnpl}
+\citation{yeh2009comparisons}
+\citation{lessmann2015benchmarking}
+\citation{brier1950}
+\citation{yang2019federated}
+\citation{long2020openbanking}
+\citation{he2023credit}
+\citation{wang2024federated}
+\citation{reddy2024fraud}
+\citation{oualid2023review}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Federated Averaging (FedAvg)}{3}{subsection.2.3}\protected@file@percent }
+\newlabel{eq:fedavg}{{1}{3}{Federated Averaging (FedAvg)}{equation.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Literature Review}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}BNPL and Consumer Credit Default Research}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Federated Learning in Financial Services and Non-IID Data}{3}{subsection.3.2}\protected@file@percent }
+\citation{zhao2018noniid,li2020fedprox,karimireddy2020scaffold}
+\citation{hsu2019dirichlet}
+\citation{wilcoxon1945,holm1979,demsar2006}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Research Gap}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Research Questions and Contributions}{4}{section.5}\protected@file@percent }
+\citation{gade_bnpl_kaggle}
+\citation{cfpb2022bnpl}
+\citation{yeh2009uci,yeh2009comparisons}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Dataset Description}{5}{section.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Summary of primary synthetic BNPL and secondary historical UCI benchmark datasets.}}{5}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:dataset_summary}{{1}{5}{Summary of primary synthetic BNPL and secondary historical UCI benchmark datasets}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Dataset A: BNPL Credit Risk Dataset (Primary)}{5}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Dataset B: UCI Default of Credit Card Clients (Secondary)}{5}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Systematic Additional Dataset Discovery}{6}{subsection.6.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces BNPL target class balance ($N = 10,345$) and default rates across the six country groups ($\chi ^2 = 2.1343, p = 0.8303$).}}{6}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:bnpl_target}{{1}{6}{BNPL target class balance ($N = 10,345$) and default rates across the six country groups ($\chi ^2 = 2.1343, p = 0.8303$)}{figure.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces UCI credit-card target class balance ($N = 30,000$) and default rate stratification by September 2005 repayment status (\texttt  {PAY\_0}).}}{6}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:uci_target}{{2}{6}{UCI credit-card target class balance ($N = 30,000$) and default rate stratification by September 2005 repayment status (\texttt {PAY\_0})}{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Data Quality and Feature Leakage Audit}{6}{section.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Feature-by-feature checkout availability and leakage audit for the BNPL dataset.}}{7}{table.caption.4}\protected@file@percent }
+\newlabel{tab:bnpl_leakage_audit}{{2}{7}{Feature-by-feature checkout availability and leakage audit for the BNPL dataset}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Mathematical Proof of Synthetic Contamination in BNPL}{7}{subsection.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}UCI Temporal Validity and Demographic Fairness Audit}{8}{subsection.7.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Class-conditional feature distributions across non-default and default cohorts.}}{8}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:feat_dist}{{3}{8}{Class-conditional feature distributions across non-default and default cohorts}{figure.caption.5}{}}
+\citation{brier1950}
+\citation{hsu2019dirichlet}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Numeric feature correlation matrices for BNPL and UCI datasets.}}{9}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:corr_heat}{{4}{9}{Numeric feature correlation matrices for BNPL and UCI datasets}{figure.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {8}Proposed Methodology}{9}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Train-Only Preprocessing and Resampling Policy}{9}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Federated Client Partitioning}{9}{subsection.8.2}\protected@file@percent }
+\citation{breiman2001rf}
+\citation{chen2016xgboost}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Training client partition sizes (min/mean/max across 10 seeds), default-rate ranges, and label-skew heterogeneity.}}{10}{table.caption.7}\protected@file@percent }
+\newlabel{tab:client_heterogeneity}{{3}{10}{Training client partition sizes (min/mean/max across 10 seeds), default-rate ranges, and label-skew heterogeneity}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Centralized Learning Architecture}{10}{section.9}\protected@file@percent }
+\citation{mcmahan2017fedavg}
+\citation{zhu2019dlg,kairouz2021advances}
+\citation{wilcoxon1945}
+\@writefile{toc}{\contentsline {section}{\numberline {10}Federated Learning Architecture}{11}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {10.1}Communication Accounting and Privacy Scope}{11}{subsection.10.1}\protected@file@percent }
+\citation{brier1950}
+\@writefile{toc}{\contentsline {section}{\numberline {11}Experimental Setup}{12}{section.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {12}Evaluation Metrics}{12}{section.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {13}Results}{12}{section.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.1}Centralized Model Performance}{12}{subsection.13.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces BNPL centralized baseline performance (mean $\pm $ SD across 10 seeds, threshold t = 0.50).}}{13}{table.caption.9}\protected@file@percent }
+\newlabel{tab:bnpl_centralized}{{4}{13}{BNPL centralized baseline performance (mean $\pm $ SD across 10 seeds, threshold t = 0.50)}{table.caption.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces UCI credit-card centralized baseline performance (mean $\pm $ SD across 10 seeds, threshold t = 0.50).}}{13}{table.caption.10}\protected@file@percent }
+\newlabel{tab:uci_centralized}{{5}{13}{UCI credit-card centralized baseline performance (mean $\pm $ SD across 10 seeds, threshold t = 0.50)}{table.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Centralized model performance across BNPL and UCI datasets (mean $\pm 1$ SD over 10 seeds).}}{13}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:centralized_perf}{{5}{13}{Centralized model performance across BNPL and UCI datasets (mean $\pm 1$ SD over 10 seeds)}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.2}Centralized vs.\ Federated Learning (RQ1)}{13}{subsection.13.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces BNPL FedAvg performance across client distributions and counts (mean $\pm $ SD across 10 seeds, t = 0.50).}}{14}{table.caption.12}\protected@file@percent }
+\newlabel{tab:bnpl_federated}{{6}{14}{BNPL FedAvg performance across client distributions and counts (mean $\pm $ SD across 10 seeds, t = 0.50)}{table.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces UCI credit-card FedAvg performance across client distributions and counts (mean $\pm $ SD across 10 seeds, t = 0.50).}}{14}{table.caption.13}\protected@file@percent }
+\newlabel{tab:uci_federated}{{7}{14}{UCI credit-card FedAvg performance across client distributions and counts (mean $\pm $ SD across 10 seeds, t = 0.50)}{table.caption.13}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Matched Centralized vs.\ FedAvg ROC-AUC and PR-AUC across IID, Non-IID ($\alpha = 0.3$), and BNPL Geographic partitions.}}{14}{figure.caption.14}\protected@file@percent }
+\newlabel{fig:cent_vs_fed}{{6}{14}{Matched Centralized vs.\ FedAvg ROC-AUC and PR-AUC across IID, Non-IID ($\alpha = 0.3$), and BNPL Geographic partitions}{figure.caption.14}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Mean ROC curves ($\pm 1$ SD across 10 seeds) for representative centralized and federated ($K=5$, Geo $K=6$) configurations.}}{15}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:roc_curves}{{7}{15}{Mean ROC curves ($\pm 1$ SD across 10 seeds) for representative centralized and federated ($K=5$, Geo $K=6$) configurations}{figure.caption.15}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Mean Precision--Recall curves ($\pm 1$ SD across 10 seeds) relative to class-prevalence baselines.}}{15}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:pr_curves}{{8}{15}{Mean Precision--Recall curves ($\pm 1$ SD across 10 seeds) relative to class-prevalence baselines}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.3}Impact of Non-IID Label Skew and Geographic Partitioning (RQ2)}{15}{subsection.13.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Comparison of F1-score, precision, and recall at standard threshold t = 0.50 versus validation-selected F1-optimal thresholds t*.}}{16}{table.caption.17}\protected@file@percent }
+\newlabel{tab:threshold_comparison}{{8}{16}{Comparison of F1-score, precision, and recall at standard threshold t = 0.50 versus validation-selected F1-optimal thresholds t*}{table.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Client heterogeneity (JSD) and comparison of IID vs.\ Dirichlet ($\alpha = 0.3$) Non-IID ROC-AUC and Recall.}}{17}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:iid_vs_noniid}{{9}{17}{Client heterogeneity (JSD) and comparison of IID vs.\ Dirichlet ($\alpha = 0.3$) Non-IID ROC-AUC and Recall}{figure.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Mean confusion matrices at decision threshold $t = 0.50$ averaged across 10 seeds.}}{17}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:cm}{{10}{17}{Mean confusion matrices at decision threshold $t = 0.50$ averaged across 10 seeds}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.4}Client-Count Sensitivity and Convergence (RQ3)}{17}{subsection.13.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Sensitivity of test ROC-AUC to client count $K \in \{3, 5, 10\}$ under IID and Non-IID ($\alpha = 0.3$) regimes.}}{18}{figure.caption.20}\protected@file@percent }
+\newlabel{fig:client_count}{{11}{18}{Sensitivity of test ROC-AUC to client count $K \in \{3, 5, 10\}$ under IID and Non-IID ($\alpha = 0.3$) regimes}{figure.caption.20}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Global validation BCE loss and ROC-AUC convergence trajectories across communication rounds (FedAvg-MLP, mean $\pm 1$ SD).}}{18}{figure.caption.21}\protected@file@percent }
+\newlabel{fig:convergence}{{12}{18}{Global validation BCE loss and ROC-AUC convergence trajectories across communication rounds (FedAvg-MLP, mean $\pm 1$ SD)}{figure.caption.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.5}Communication Overhead (RQ4) and Client-Level Equity}{18}{subsection.13.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Theoretical uncompressed float32 communication overhead (binary KiB/MiB, 1 MiB = $1024^2$ bytes) and sequential workstation simulation time across federated configurations (mean $\pm $ SD, 10 seeds).}}{19}{table.caption.22}\protected@file@percent }
+\newlabel{tab:communication_overhead}{{9}{19}{Theoretical uncompressed float32 communication overhead (binary KiB/MiB, 1 MiB = $1024^2$ bytes) and sequential workstation simulation time across federated configurations (mean $\pm $ SD, 10 seeds)}{table.caption.22}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Estimated uncompressed \texttt  {float32} communication payload (MiB) across $K$ and ROC-AUC vs.\ payload trade-off.}}{19}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:comm}{{13}{19}{Estimated uncompressed \texttt {float32} communication payload (MiB) across $K$ and ROC-AUC vs.\ payload trade-off}{figure.caption.23}{}}
+\citation{lundberg2017shap}
+\@writefile{lof}{\contentsline {figure}{\numberline {14}{\ignorespaces Client-level ROC-AUC dispersion for global FedAvg-MLP on local test slices (left) and local client models on the global test set (right).}}{20}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:client_level}{{14}{20}{Client-level ROC-AUC dispersion for global FedAvg-MLP on local test slices (left) and local client models on the global test set (right)}{figure.caption.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {13.6}Interpretability and Parameter Drift}{20}{subsection.13.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {15}{\ignorespaces BNPL XGBoost SHAP attributions (seed 42) and 10-seed Logistic Regression vs.\ FedAvg-LR coefficient alignment.}}{20}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:interp_bnpl}{{15}{20}{BNPL XGBoost SHAP attributions (seed 42) and 10-seed Logistic Regression vs.\ FedAvg-LR coefficient alignment}{figure.caption.25}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {16}{\ignorespaces UCI XGBoost SHAP attributions (seed 42) and 10-seed Logistic Regression vs.\ FedAvg-LR coefficient alignment.}}{21}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:interp_uci}{{16}{21}{UCI XGBoost SHAP attributions (seed 42) and 10-seed Logistic Regression vs.\ FedAvg-LR coefficient alignment}{figure.caption.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {14}Statistical Analysis}{21}{section.14}\protected@file@percent }
+\citation{nadeau2003inference}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Paired two-sided Wilcoxon signed-rank tests on ROC-AUC (n = 10 seeds) with micro-family and broader group-level Holm-Bonferroni corrections and rank-biserial effect size.}}{23}{table.caption.27}\protected@file@percent }
+\newlabel{tab:statistical_tests}{{10}{23}{Paired two-sided Wilcoxon signed-rank tests on ROC-AUC (n = 10 seeds) with micro-family and broader group-level Holm-Bonferroni corrections and rank-biserial effect size}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.1}Supplementary Post-Experiment Sensitivity Analyses}{23}{subsection.14.1}\protected@file@percent }
+\citation{wang2020fednova}
+\@writefile{toc}{\contentsline {paragraph}{Overlapping-Split Variance Sensitivity.}{24}{section*.28}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Sensitivity of primary paired Wilcoxon tests to overlapping 70/15/15 split correlation via the Nadeau and Bengio (2003) variance-corrected resampled t-test.}}{24}{table.caption.29}\protected@file@percent }
+\newlabel{tab:nadeau_bengio}{{11}{24}{Sensitivity of primary paired Wilcoxon tests to overlapping 70/15/15 split correlation via the Nadeau and Bengio (2003) variance-corrected resampled t-test}{table.caption.29}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tier 1 Factor Isolation: Label Skew vs.\ Quantity Skew ($80$ Exploratory Runs).}{24}{section*.30}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Tier 1 factor-isolation partition diagnostics at K = 5 across 10 paired seeds.}}{25}{table.caption.31}\protected@file@percent }
+\newlabel{tab:factor_isolation_partitions}{{12}{25}{Tier 1 factor-isolation partition diagnostics at K = 5 across 10 paired seeds}{table.caption.31}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Tier 1 2x2 factorial isolation results at K = 5 (mean $\pm $ SD across 10 paired seeds, threshold t = 0.50).}}{25}{table.caption.32}\protected@file@percent }
+\newlabel{tab:factor_isolation_results}{{13}{25}{Tier 1 2x2 factorial isolation results at K = 5 (mean $\pm $ SD across 10 paired seeds, threshold t = 0.50)}{table.caption.32}{}}
+\citation{platt1999probabilistic}
+\@writefile{lof}{\contentsline {figure}{\numberline {17}{\ignorespaces Tier 1 $2\times 2$ factorial isolation at $K=5$ comparing IID, Quantity-Skew Only, Label-Skew Only, and Joint Non-IID ($\alpha =0.3$) across ROC-AUC, Recall@$0.50$, ECE, and Round-1 collapse counts.}}{26}{figure.caption.33}\protected@file@percent }
+\newlabel{fig:factor_isolation}{{17}{26}{Tier 1 $2\times 2$ factorial isolation at $K=5$ comparing IID, Quantity-Skew Only, Label-Skew Only, and Joint Non-IID ($\alpha =0.3$) across ROC-AUC, Recall@$0.50$, ECE, and Round-1 collapse counts}{figure.caption.33}{}}
+\@writefile{toc}{\contentsline {paragraph}{Tier 2 Checkpointing and Calibration Sensitivity ($40$ Exploratory Runs).}{26}{section*.34}\protected@file@percent }
+\citation{lessmann2015benchmarking}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Tier 2 checkpointing sensitivity on Non-IID K = 5 comparing original validation BCE loss vs. validation ROC-AUC checkpointing (uncalibrated and validation-only Platt calibrated, mean $\pm $ SD over 10 seeds).}}{27}{table.caption.35}\protected@file@percent }
+\newlabel{tab:checkpointing_sensitivity}{{14}{27}{Tier 2 checkpointing sensitivity on Non-IID K = 5 comparing original validation BCE loss vs. validation ROC-AUC checkpointing (uncalibrated and validation-only Platt calibrated, mean $\pm $ SD over 10 seeds)}{table.caption.35}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {18}{\ignorespaces Tier 2 checkpointing sensitivity on Non-IID $K=5$: validation BCE checkpointing vs.\ validation ROC-AUC checkpointing (uncalibrated and validation-only Platt calibrated).}}{27}{figure.caption.36}\protected@file@percent }
+\newlabel{fig:ckpt_sens}{{18}{27}{Tier 2 checkpointing sensitivity on Non-IID $K=5$: validation BCE checkpointing vs.\ validation ROC-AUC checkpointing (uncalibrated and validation-only Platt calibrated)}{figure.caption.36}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {15}Discussion}{27}{section.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {15.1}Cross-Domain Synthesis (RQ5 and RQ6)}{27}{subsection.15.1}\protected@file@percent }
+\citation{wang2020fednova}
+\citation{platt1999probabilistic}
+\citation{li2020fedprox}
+\citation{karimireddy2020scaffold}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Cross-domain trend synthesis comparing Centralized MLP against FedAvg-MLP (IID and Non-IID K = 5) on BNPL and UCI.}}{28}{table.caption.37}\protected@file@percent }
+\newlabel{tab:cross_domain_synthesis}{{15}{28}{Cross-domain trend synthesis comparing Centralized MLP against FedAvg-MLP (IID and Non-IID K = 5) on BNPL and UCI}{table.caption.37}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {15.2}Implications of the BNPL Feature Audit}{28}{subsection.15.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {16}Limitations}{28}{section.16}\protected@file@percent }
+\citation{zhu2019dlg}
+\citation{nadeau2003inference}
+\@writefile{toc}{\contentsline {section}{\numberline {17}Threats to Validity}{29}{section.17}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{berg2025bnpl}{{1}{2025}{{Berg et~al.}}{{Berg, Burg, Keil, and Puri}}}
+\bibcite{breiman2001rf}{{2}{2001}{{Breiman}}{{}}}
+\bibcite{brier1950}{{3}{1950}{{Brier}}{{}}}
+\bibcite{chen2016xgboost}{{4}{2016}{{Chen and Guestrin}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {18}Conclusion}{30}{section.18}\protected@file@percent }
+\bibcite{cfpb2022bnpl}{{5}{2022}{{Consumer Financial Protection Bureau}}{{}}}
+\bibcite{cfpb2023bnpl}{{6}{2023}{{Consumer Financial Protection Bureau}}{{}}}
+\bibcite{demsar2006}{{7}{2006}{{Dem{\v {s}}ar}}{{}}}
+\bibcite{dimaggio2022bnpl}{{8}{2022}{{Di~Maggio et~al.}}{{Di~Maggio, Katz, and Williams}}}
+\bibcite{gade_bnpl_kaggle}{{9}{2024}{{Gade}}{{}}}
+\bibcite{guttman2023bnpl}{{10}{2023}{{Guttman-Kenney et~al.}}{{Guttman-Kenney, Firth, and Gathergood}}}
+\bibcite{he2023credit}{{11}{2023}{{He et~al.}}{{He, Wang, Jain, Jiang, and Yang}}}
+\bibcite{holm1979}{{12}{1979}{{Holm}}{{}}}
+\bibcite{hsu2019dirichlet}{{13}{2019}{{Hsu et~al.}}{{Hsu, Qi, and Brown}}}
+\bibcite{kairouz2021advances}{{14}{2021}{{Kairouz et~al.}}{{Kairouz, McMahan, Avent, Bellet, Bennis, Bhagoji, Bonawitz, Charles, Cormode, Cummings, et~al.}}}
+\bibcite{karimireddy2020scaffold}{{15}{2020}{{Karimireddy et~al.}}{{Karimireddy, Kale, Mohri, Reddi, Stich, and Suresh}}}
+\bibcite{lessmann2015benchmarking}{{16}{2015}{{Lessmann et~al.}}{{Lessmann, Baesens, Seow, and Thomas}}}
+\bibcite{li2020fedprox}{{17}{2020}{{Li et~al.}}{{Li, Sahu, Zaheer, Sanjabi, Talwalkar, and Smith}}}
+\bibcite{long2020openbanking}{{18}{2020}{{Long et~al.}}{{Long, Tan, Jiang, and Zhang}}}
+\bibcite{lundberg2017shap}{{19}{2017}{{Lundberg and Lee}}{{}}}
+\bibcite{mcmahan2017fedavg}{{20}{2017}{{McMahan et~al.}}{{McMahan, Moore, Ramage, Hampson, and Ag{\"u}era~y Arcas}}}
+\bibcite{nadeau2003inference}{{21}{2003}{{Nadeau and Bengio}}{{}}}
+\bibcite{oualid2023review}{{22}{2023}{{Oualid et~al.}}{{Oualid, Maleh, and Moumoun}}}
+\bibcite{platt1999probabilistic}{{23}{1999}{{Platt}}{{}}}
+\bibcite{reddy2024fraud}{{24}{2024}{{Reddy et~al.}}{{Reddy, Reddy, Munaga, Kolli, Jagannathan, and Lanka}}}
+\bibcite{wang2020fednova}{{25}{2020}{{Wang et~al.}}{{Wang, Liu, Liang, Joshi, and Poor}}}
+\bibcite{wang2024federated}{{26}{2024}{{Wang et~al.}}{{Wang, Xiao, Wang, and Yao}}}
+\bibcite{wilcoxon1945}{{27}{1945}{{Wilcoxon}}{{}}}
+\bibcite{yang2019federated}{{28}{2019}{{Yang et~al.}}{{Yang, Liu, Chen, and Tong}}}
+\bibcite{yeh2009uci}{{29}{2009}{{Yeh}}{{}}}
+\bibcite{yeh2009comparisons}{{30}{2009}{{Yeh and Lien}}{{}}}
+\bibcite{zhao2018noniid}{{31}{2018}{{Zhao et~al.}}{{Zhao, Li, Lai, Suda, Civin, and Chandra}}}
+\bibcite{zhu2019dlg}{{32}{2019}{{Zhu et~al.}}{{Zhu, Liu, and Han}}}
+\gdef \@abspage@last{33}

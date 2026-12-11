@@ -1,0 +1,3 @@
+Dataset,Origin,Records,Raw Cols,Audited Features,Default Rate,Missing
+BNPL Credit Risk (Primary),Kaggle (Synthetic),"10,345",17,10 (22 encoded),39.05%,0
+UCI Credit Card Default (Secondary),"Taiwan Bank (Real, 2005)","30,000",24,23 (33 encoded),22.12%,0

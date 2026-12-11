@@ -1,0 +1,18 @@
+Feature,Type,Checkout Avail.,Leakage Risk,Decision
+user_id,Identifier,Yes,No,Excluded
+age,Demographic,Yes,Low,Included
+employment_type,Demographic,Yes,Low,Included
+monthly_income,Financial,Yes,Low,Included
+credit_score,Credit Bureau,Yes,Low,Included
+purchase_amount,Transaction,Yes,Low,Included
+product_category,Transaction,Yes,Low,Included
+bnpl_installments,Loan Terms,Yes,Low,Included
+app_usage_frequency,Behavioral,Yes,Low,Included
+location,Geographic,Yes,Low,Included
+debt_to_income_ratio,Financial,Yes,Low (Collinear),Included
+transaction_date,Temporal,Yes,Medium,Excluded
+repayment_delay_days,Servicing,No,High (Leakage),Excluded
+missed_payments,Servicing,No,High (Leakage),Excluded
+risk_score,Synthetic Score,No,Critical (Leakage),Excluded
+customer_segment,Derived Segment,No,Critical (Leakage),Excluded
+default_flag,Target,No,Target,Target

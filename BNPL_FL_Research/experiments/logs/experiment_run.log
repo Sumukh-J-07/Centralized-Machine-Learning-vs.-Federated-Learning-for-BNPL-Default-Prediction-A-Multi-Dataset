@@ -1,0 +1,26 @@
+2026-12-05 22:01:46,854 [INFO] Starting experiment matrix: 36 planned runs across 1 seeds.
+2026-12-05 22:02:21,515 [INFO] Completed dataset=bnpl seed=42 runs=19 failures=0
+2026-12-05 22:04:08,515 [INFO] Completed dataset=uci seed=42 runs=17 failures=0
+2026-12-05 22:04:33,008 [INFO] Starting experiment matrix: 360 planned runs across 10 seeds.
+2026-12-05 22:05:17,540 [INFO] Completed dataset=bnpl seed=101 runs=19 failures=0
+2026-12-05 22:05:19,365 [INFO] Completed dataset=bnpl seed=303 runs=19 failures=0
+2026-12-05 22:05:19,883 [INFO] Completed dataset=bnpl seed=202 runs=19 failures=0
+2026-12-05 22:05:20,028 [INFO] Completed dataset=bnpl seed=42 runs=19 failures=0
+2026-12-05 22:06:01,460 [INFO] Completed dataset=bnpl seed=707 runs=19 failures=0
+2026-12-05 22:06:04,503 [INFO] Completed dataset=bnpl seed=505 runs=19 failures=0
+2026-12-05 22:06:05,189 [INFO] Completed dataset=bnpl seed=404 runs=19 failures=0
+2026-12-05 22:06:06,682 [INFO] Completed dataset=bnpl seed=606 runs=19 failures=0
+2026-12-05 22:06:47,985 [INFO] Completed dataset=bnpl seed=808 runs=19 failures=0
+2026-12-05 22:06:49,651 [INFO] Completed dataset=bnpl seed=909 runs=19 failures=0
+2026-12-05 22:08:24,604 [INFO] Completed dataset=uci seed=101 runs=17 failures=0
+2026-12-05 22:08:36,327 [INFO] Completed dataset=uci seed=42 runs=17 failures=0
+2026-12-05 22:09:15,040 [INFO] Completed dataset=uci seed=202 runs=17 failures=0
+2026-12-05 22:09:20,187 [INFO] Completed dataset=uci seed=303 runs=17 failures=0
+2026-12-05 22:11:16,691 [INFO] Completed dataset=uci seed=404 runs=17 failures=0
+2026-12-05 22:11:17,401 [INFO] Completed dataset=uci seed=505 runs=17 failures=0
+2026-12-05 22:12:07,861 [INFO] Completed dataset=uci seed=606 runs=17 failures=0
+2026-12-05 22:12:09,630 [INFO] Completed dataset=uci seed=707 runs=17 failures=0
+2026-12-05 22:13:41,454 [INFO] Completed dataset=uci seed=808 runs=17 failures=0
+2026-12-05 22:13:41,800 [INFO] Completed dataset=uci seed=909 runs=17 failures=0
+2026-12-05 22:14:06,382 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-05 22:14:06,382 [INFO] Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.

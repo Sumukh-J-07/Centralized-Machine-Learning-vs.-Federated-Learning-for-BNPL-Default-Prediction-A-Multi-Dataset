@@ -1,0 +1,86 @@
+{
+  "acquisition_method": "official_uci_zip:https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+  "metadata": {
+    "uci_id": 350,
+    "name": "Default of Credit Card Clients",
+    "creator": "I-Cheng Yeh",
+    "year": 2009,
+    "doi": "10.24432/C55S3H",
+    "license": "CC BY 4.0"
+  },
+  "variables": [
+    {
+      "name": "LIMIT_BAL"
+    },
+    {
+      "name": "SEX"
+    },
+    {
+      "name": "EDUCATION"
+    },
+    {
+      "name": "MARRIAGE"
+    },
+    {
+      "name": "AGE"
+    },
+    {
+      "name": "PAY_0"
+    },
+    {
+      "name": "PAY_2"
+    },
+    {
+      "name": "PAY_3"
+    },
+    {
+      "name": "PAY_4"
+    },
+    {
+      "name": "PAY_5"
+    },
+    {
+      "name": "PAY_6"
+    },
+    {
+      "name": "BILL_AMT1"
+    },
+    {
+      "name": "BILL_AMT2"
+    },
+    {
+      "name": "BILL_AMT3"
+    },
+    {
+      "name": "BILL_AMT4"
+    },
+    {
+      "name": "BILL_AMT5"
+    },
+    {
+      "name": "BILL_AMT6"
+    },
+    {
+      "name": "PAY_AMT1"
+    },
+    {
+      "name": "PAY_AMT2"
+    },
+    {
+      "name": "PAY_AMT3"
+    },
+    {
+      "name": "PAY_AMT4"
+    },
+    {
+      "name": "PAY_AMT5"
+    },
+    {
+      "name": "PAY_AMT6"
+    },
+    {
+      "name": "default_payment_next_month"
+    }
+  ],
+  "ucimlrepo_error": "ConnectionError('Error connecting to server')"
+}

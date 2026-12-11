@@ -1,0 +1,39 @@
+\begin{table}[H]
+\centering
+\caption{Theoretical uncompressed float32 communication overhead (binary KiB/MiB, 1 MiB = $1024^2$ bytes) and sequential workstation simulation time across federated configurations (mean $\pm$ SD, 10 seeds).}
+\label{tab:communication_overhead}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lllrrrrrr}
+\toprule
+Dataset & Model & Regime & Params & Msg KiB & Rounds & Best Rd & Total MiB & Sim Time (s) \\
+\midrule
+BNPL & fedavg\_lr & geo\_k6 & 23 & 0.09 & 49.3 $\pm$ 2.2 & 48.1 & 0.052 $\pm$ 0.002 & 1.07 \\
+BNPL & fedavg\_lr & iid\_k10 & 23 & 0.09 & 50.0 $\pm$ 0.0 & 49.2 & 0.088 $\pm$ 0.000 & 1.13 \\
+BNPL & fedavg\_lr & iid\_k3 & 23 & 0.09 & 50.0 $\pm$ 0.0 & 49.1 & 0.026 $\pm$ 0.000 & 1.05 \\
+BNPL & fedavg\_lr & iid\_k5 & 23 & 0.09 & 50.0 $\pm$ 0.0 & 49.8 & 0.044 $\pm$ 0.000 & 1.04 \\
+BNPL & fedavg\_lr & non\_iid\_a0.3\_k10 & 23 & 0.09 & 46.5 $\pm$ 11.1 & 43.9 & 0.082 $\pm$ 0.019 & 1.06 \\
+BNPL & fedavg\_lr & non\_iid\_a0.3\_k3 & 23 & 0.09 & 42.5 $\pm$ 13.9 & 37.9 & 0.022 $\pm$ 0.007 & 0.88 \\
+BNPL & fedavg\_lr & non\_iid\_a0.3\_k5 & 23 & 0.09 & 45.6 $\pm$ 11.1 & 40.5 & 0.040 $\pm$ 0.010 & 0.98 \\
+BNPL & fedavg\_mlp & geo\_k6 & 3777 & 14.75 & 50.0 $\pm$ 0.0 & 49.3 & 8.645 $\pm$ 0.000 & 2.53 \\
+BNPL & fedavg\_mlp & iid\_k10 & 3777 & 14.75 & 50.0 $\pm$ 0.0 & 49.7 & 14.408 $\pm$ 0.000 & 2.78 \\
+BNPL & fedavg\_mlp & iid\_k3 & 3777 & 14.75 & 50.0 $\pm$ 0.0 & 47.3 & 4.322 $\pm$ 0.000 & 2.41 \\
+BNPL & fedavg\_mlp & iid\_k5 & 3777 & 14.75 & 50.0 $\pm$ 0.0 & 49.2 & 7.204 $\pm$ 0.000 & 2.52 \\
+BNPL & fedavg\_mlp & non\_iid\_a0.3\_k10 & 3777 & 14.75 & 41.4 $\pm$ 10.7 & 33.9 & 11.930 $\pm$ 3.080 & 2.25 \\
+BNPL & fedavg\_mlp & non\_iid\_a0.3\_k3 & 3777 & 14.75 & 38.1 $\pm$ 12.8 & 29.0 & 3.294 $\pm$ 1.107 & 1.85 \\
+BNPL & fedavg\_mlp & non\_iid\_a0.3\_k5 & 3777 & 14.75 & 42.8 $\pm$ 9.4 & 37.0 & 6.167 $\pm$ 1.358 & 2.15 \\
+UCI & fedavg\_lr & iid\_k10 & 34 & 0.13 & 41.8 $\pm$ 12.7 & 35.5 & 0.108 $\pm$ 0.033 & 2.15 \\
+UCI & fedavg\_lr & iid\_k3 & 34 & 0.13 & 34.0 $\pm$ 14.5 & 26.1 & 0.026 $\pm$ 0.011 & 1.68 \\
+UCI & fedavg\_lr & iid\_k5 & 34 & 0.13 & 36.5 $\pm$ 15.4 & 28.9 & 0.047 $\pm$ 0.020 & 1.80 \\
+UCI & fedavg\_lr & non\_iid\_a0.3\_k10 & 34 & 0.13 & 21.7 $\pm$ 12.0 & 9.8 & 0.056 $\pm$ 0.031 & 1.16 \\
+UCI & fedavg\_lr & non\_iid\_a0.3\_k3 & 34 & 0.13 & 19.5 $\pm$ 6.0 & 7.5 & 0.015 $\pm$ 0.005 & 1.08 \\
+UCI & fedavg\_lr & non\_iid\_a0.3\_k5 & 34 & 0.13 & 23.4 $\pm$ 12.2 & 12.1 & 0.030 $\pm$ 0.016 & 1.21 \\
+UCI & fedavg\_mlp & iid\_k10 & 4481 & 17.50 & 50.0 $\pm$ 0.0 & 49.8 & 17.094 $\pm$ 0.000 & 6.95 \\
+UCI & fedavg\_mlp & iid\_k3 & 4481 & 17.50 & 50.0 $\pm$ 0.0 & 47.8 & 5.128 $\pm$ 0.000 & 6.59 \\
+UCI & fedavg\_mlp & iid\_k5 & 4481 & 17.50 & 50.0 $\pm$ 0.0 & 48.9 & 8.547 $\pm$ 0.000 & 6.74 \\
+UCI & fedavg\_mlp & non\_iid\_a0.3\_k10 & 4481 & 17.50 & 37.5 $\pm$ 11.7 & 29.0 & 12.820 $\pm$ 3.997 & 5.37 \\
+UCI & fedavg\_mlp & non\_iid\_a0.3\_k3 & 4481 & 17.50 & 27.3 $\pm$ 9.5 & 16.9 & 2.800 $\pm$ 0.975 & 3.73 \\
+UCI & fedavg\_mlp & non\_iid\_a0.3\_k5 & 4481 & 17.50 & 35.6 $\pm$ 13.5 & 26.2 & 6.085 $\pm$ 2.306 & 4.89 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

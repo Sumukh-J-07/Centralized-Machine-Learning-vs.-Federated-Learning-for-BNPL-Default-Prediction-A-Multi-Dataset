@@ -1,0 +1,49 @@
+{
+  "preprocessor_type": "scikit-learn ColumnTransformer",
+  "fit_split": "train_only",
+  "fit_records": 6621,
+  "raw_feature_count": 10,
+  "raw_numeric_features": [
+    "age",
+    "monthly_income",
+    "credit_score",
+    "purchase_amount",
+    "bnpl_installments",
+    "app_usage_frequency",
+    "debt_to_income_ratio"
+  ],
+  "raw_categorical_features": [
+    "employment_type",
+    "product_category",
+    "location"
+  ],
+  "processed_feature_count": 22,
+  "processed_feature_names": [
+    "age",
+    "monthly_income",
+    "credit_score",
+    "purchase_amount",
+    "bnpl_installments",
+    "app_usage_frequency",
+    "debt_to_income_ratio",
+    "employment_type_Salaried",
+    "employment_type_Self-Employed",
+    "employment_type_Student",
+    "employment_type_Unemployed",
+    "product_category_Beauty",
+    "product_category_Electronics",
+    "product_category_Fashion",
+    "product_category_Home",
+    "product_category_Sports",
+    "location_Australia",
+    "location_Canada",
+    "location_Germany",
+    "location_India",
+    "location_UK",
+    "location_USA"
+  ],
+  "target_column": "default_flag",
+  "train_class_ratio": 0.3912,
+  "val_class_ratio": 0.3964,
+  "test_class_ratio": 0.3838
+}

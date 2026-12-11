@@ -1,0 +1,42 @@
+dataset,feature_name,category,dtype,description,available_at_prediction_time,leakage_or_fairness_risk,modeling_status,audit_rationale
+bnpl,user_id,Identifier,int64,Sequential customer identifier (1..10345),Yes,No,Excluded,1:1 unique ID; overfitting hazard
+bnpl,age,Demographic,int64,Borrower age in years (18..59),Yes,Low,Included,Audited application-time numeric feature
+bnpl,employment_type,Demographic,string,Employment status (4 classes),Yes,Low,Included,Audited application-time categorical feature
+bnpl,monthly_income,Financial,float64,Reported monthly income,Yes,Low,Included,Audited application-time numeric feature
+bnpl,credit_score,Credit Bureau,int64,Credit bureau score (300..850; floored at 300),Yes,Low,Included,Audited application-time numeric feature
+bnpl,purchase_amount,Transaction,float64,Checkout purchase amount (100..5000; capped at 5000),Yes,Low,Included,Audited application-time numeric feature
+bnpl,product_category,Transaction,string,Merchant product category (5 classes),Yes,Low,Included,Audited application-time categorical feature
+bnpl,bnpl_installments,Loan Terms,int64,"Number of installment periods (3, 6, 9, 12)",Yes,Low,Included,Audited application-time numeric feature
+bnpl,app_usage_frequency,Behavioral,float64,Platform app usage index (1.0..10.0),Yes,Low,Included,Audited application-time numeric feature
+bnpl,location,Geographic,string,Country (6 jurisdictions),Yes,Low,Included,Audited feature and geographic FL silo key
+bnpl,debt_to_income_ratio,Financial,float64,Exact ratio purchase_amount / monthly_income,Yes,Low (Collinear),Included,Known at checkout; synthetic ratio documented
+bnpl,transaction_date,Temporal,datetime,Transaction date (Jan-Jun 2023 & Jul-Dec 2024),Yes,Medium,Excluded,12-month synthetic discontinuity; omitted from predictors
+bnpl,repayment_delay_days,Servicing,int64,Days past due during repayment (0..33),No,High (Leakage),Excluded,Post-origination repayment outcome
+bnpl,missed_payments,Servicing,int64,Count of missed installments (0..7),No,High (Leakage),Excluded,Post-origination repayment outcome
+bnpl,risk_score,Synthetic Score,float64,340 - 0.4*credit_score + 2*delay + 20*missed,No,Critical (Leakage),Excluded,Exact linear identity embedding post-origination outcomes
+bnpl,customer_segment,Derived Segment,string,Risk tier (High/Medium/Low Risk),No,Critical (Leakage),Excluded,100% deterministic tree on credit_score & leaky risk_score
+bnpl,default_flag,Target,int64,"Binary default outcome (0=Non-default, 1=Default)",No,Target,Target,Primary binary classification label
+uci,LIMIT_BAL,Credit Limit,int64,Credit limit in New Taiwan (NT) dollars,Yes,Low,Included,Observed prior to Oct 2005 prediction window
+uci,SEX,Demographic,int64,"Gender (1=male, 2=female)",Yes,Fairness Sensitive,Included,Retained in benchmark; fairness implications audited
+uci,EDUCATION,Demographic,int64,"Education (1=grad, 2=univ, 3=high school, 4=other; 0/5/6 undocumented)",Yes,Fairness Sensitive,Included,One-hot encoded with undocumented codes preserved
+uci,MARRIAGE,Demographic,int64,"Marital status (1=married, 2=single, 3=other; 0 undocumented)",Yes,Fairness Sensitive,Included,One-hot encoded with undocumented code preserved
+uci,AGE,Demographic,int64,Age in years,Yes,Fairness Sensitive,Included,Standardized numeric feature
+uci,PAY_0,Repayment History,int64,Repayment status in September 2005 (-2..8),Yes,Low,Included,Historical pre-target month t-1 status
+uci,PAY_2,Repayment History,int64,Repayment status in August 2005 (-2..8),Yes,Low,Included,Historical pre-target month t-2 status
+uci,PAY_3,Repayment History,int64,Repayment status in July 2005 (-2..8),Yes,Low,Included,Historical pre-target month t-3 status
+uci,PAY_4,Repayment History,int64,Repayment status in June 2005 (-2..8),Yes,Low,Included,Historical pre-target month t-4 status
+uci,PAY_5,Repayment History,int64,Repayment status in May 2005 (-2..8),Yes,Low,Included,Historical pre-target month t-5 status
+uci,PAY_6,Repayment History,int64,Repayment status in April 2005 (-2..8),Yes,Low,Included,Historical pre-target month t-6 status
+uci,BILL_AMT1,Bill Statement,int64,Bill statement amount in September 2005 (NT$),Yes,Low,Included,Historical pre-target billing statement
+uci,BILL_AMT2,Bill Statement,int64,Bill statement amount in August 2005 (NT$),Yes,Low,Included,Historical pre-target billing statement
+uci,BILL_AMT3,Bill Statement,int64,Bill statement amount in July 2005 (NT$),Yes,Low,Included,Historical pre-target billing statement
+uci,BILL_AMT4,Bill Statement,int64,Bill statement amount in June 2005 (NT$),Yes,Low,Included,Historical pre-target billing statement
+uci,BILL_AMT5,Bill Statement,int64,Bill statement amount in May 2005 (NT$),Yes,Low,Included,Historical pre-target billing statement
+uci,BILL_AMT6,Bill Statement,int64,Bill statement amount in April 2005 (NT$),Yes,Low,Included,Historical pre-target billing statement
+uci,PAY_AMT1,Previous Payment,int64,Previous payment made in September 2005 (NT$),Yes,Low,Included,Historical pre-target payment
+uci,PAY_AMT2,Previous Payment,int64,Previous payment made in August 2005 (NT$),Yes,Low,Included,Historical pre-target payment
+uci,PAY_AMT3,Previous Payment,int64,Previous payment made in July 2005 (NT$),Yes,Low,Included,Historical pre-target payment
+uci,PAY_AMT4,Previous Payment,int64,Previous payment made in June 2005 (NT$),Yes,Low,Included,Historical pre-target payment
+uci,PAY_AMT5,Previous Payment,int64,Previous payment made in May 2005 (NT$),Yes,Low,Included,Historical pre-target payment
+uci,PAY_AMT6,Previous Payment,int64,Previous payment made in April 2005 (NT$),Yes,Low,Included,Historical pre-target payment
+uci,default_payment_next_month,Target,int64,"Default payment in October 2005 (0=No, 1=Yes)",No,Target,Target,Binary next-month credit-card default label
